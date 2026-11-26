@@ -17,6 +17,7 @@
   var COLORS = [[0.95, 0.93, 0.88], [1.0, 0.55, 0.38], [0.49, 0.94, 0.69], [0.56, 0.86, 1.0],
                 [0.77, 0.61, 1.0], [1.0, 0.82, 0.48], [1.0, 0.48, 0.78]];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LIB_V = "f08d9772ed", pauseMind = null;
   var panelCleanup = null, swapToken = 0;
   var NAMES = stars.map(function (b) { return b.querySelector("b").textContent; });
   var swPrev = root.querySelector(".msw-prev"), swNext = root.querySelector(".msw-next"), swCount = root.querySelector(".msw-count");
@@ -143,6 +144,15 @@
     run: function (el) { return window.MindHolo ? window.MindHolo.run(el.querySelector(".holo")) : null; },
     research: flockPanel,
     read: function (el) {
+      // The full library (every Goodreads and Letterboxd title) opens as its own 3D space.
+      var enterLib = el.querySelector(".lib-enter");
+      if (enterLib) enterLib.addEventListener("click", function () {
+        enterLib.disabled = true; enterLib.classList.add("is-loading");
+        if (pauseMind) pauseMind(true);
+        import(BASE + "../library/library.js?v=" + LIB_V).then(function (mod) {
+          return mod.openLibrary({ v: LIB_V, onClose: function () { if (pauseMind) pauseMind(false); enterLib.focus({ preventScroll: true }); } });
+        }).catch(function () { if (pauseMind) pauseMind(false); }).then(function () { enterLib.disabled = false; enterLib.classList.remove("is-loading"); });
+      });
       // A cover or poster that fails to load falls back to the plain text card underneath.
       el.querySelectorAll(".book img, .filmstrip img").forEach(function (im) {
         function drop() { im.parentNode.classList.remove("has-cover"); im.parentNode.classList.add("no-img"); im.remove(); }
@@ -720,7 +730,10 @@
     placeLeaders(off);
     requestAnimationFrame(frame);
   }
+  var mindPaused = false;
+  pauseMind = function (on) { mindPaused = on; setRunning(!on && visible && !document.hidden); };
   function setRunning(on) {
+    if (mindPaused) on = false;
     if (on === running || !started) return;
     running = on;
     if (on) { last = performance.now(); requestAnimationFrame(frame); }
