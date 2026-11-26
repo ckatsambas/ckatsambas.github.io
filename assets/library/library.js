@@ -49,12 +49,16 @@ export async function openLibrary(opts) {
     }).join("") + "</div>" +
     '<div class="lib-now" aria-live="polite"><small></small><h2></h2><p></p></div>' +
     '<div class="lib-depth" aria-hidden="true"><i></i></div>' +
+    '<div class="lib-scroll" aria-hidden="true"><i class="lib-mouse"><b></b></i><span class="lib-scroll-t"></span></div>' +
     '<p class="lib-hint">Scroll to descend &middot; drag to turn &middot; click a cover</p>' +
     '<aside class="lib-card" hidden><button class="lib-card-x" type="button" aria-label="Close">&times;</button><div class="lib-card-body"></div></aside>' +
     '<p class="lib-credit">Posters <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>, not endorsed by TMDB &middot; Covers <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a></p>';
   document.body.appendChild(root);
   const canvas = root.querySelector("canvas"), now = root.querySelector(".lib-now"), depthBar = root.querySelector(".lib-depth i");
   const card = root.querySelector(".lib-card"), cardBody = root.querySelector(".lib-card-body"), hint = root.querySelector(".lib-hint");
+  // A clear "scroll" cue while you are still at the top of the well; it comes back if you return there.
+  const scrollCue = root.querySelector(".lib-scroll");
+  scrollCue.querySelector(".lib-scroll-t").textContent = window.matchMedia("(pointer: coarse)").matches ? "Swipe up to descend" : "Scroll to descend";
   const prevOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
   requestAnimationFrame(function () { root.classList.add("is-in"); });
@@ -178,14 +182,19 @@ export async function openLibrary(opts) {
       "attribute vec3 color; attribute float size; varying vec3 vC;",
       "uniform float uPx;",
       "void main(){ vC = color; vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = size * uPx / -mv.z; gl_Position = projectionMatrix * mv; }"].join("\n"),
-    fragmentShader: "varying vec3 vC; void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) discard; gl_FragColor = vec4(vC * exp(-d * 16.0) * 0.5, 1.0); }"
+    fragmentShader: "varying vec3 vC; void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) discard; gl_FragColor = vec4(vC * (smoothstep(0.25, 0.1, d) * 0.85 + exp(-d * 28.0) * 0.35), 1.0); }"
   });
-  function points(arrP, arrC, arrS) {
+  // The owl is drawn with depth so its far side hides behind its near side (no eyes showing through).
+  const solidMat = ptMat.clone();
+  solidMat.blending = THREE.NormalBlending; solidMat.transparent = false; solidMat.depthWrite = true; solidMat.depthTest = true;
+  solidMat.fragmentShader = "varying vec3 vC; void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c,c) > 0.2) discard; gl_FragColor = vec4(vC * 1.25, 1.0); }";
+  solidMat.uniforms = ptMat.uniforms;
+  function points(arrP, arrC, arrS, mat) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(arrP, 3));
     g.setAttribute("color", new THREE.Float32BufferAttribute(arrC, 3));
     g.setAttribute("size", new THREE.Float32BufferAttribute(arrS, 1));
-    return new THREE.Points(g, ptMat);
+    return new THREE.Points(g, mat || ptMat);
   }
   const r2 = rnd(3);
   // Dust drifting through the well.
@@ -203,7 +212,7 @@ export async function openLibrary(opts) {
   (function () {
     const P = [], C = [], S = [];
     [[0.85, 90, 1.0], [0.6, 64, 0.7], [0.35, 40, 0.5]].forEach(function (ring) {
-      for (let k = 0; k < ring[1]; k++) { const a = k / ring[1] * 6.283; P.push(Math.sin(a) * ring[0], 0, Math.cos(a) * ring[0]); C.push(0.3 * ring[2], 0.7 * ring[2], 1.0 * ring[2]); S.push(2.2); }
+      for (let k = 0; k < ring[1]; k++) { const a = k / ring[1] * 6.283; P.push(Math.sin(a) * ring[0], 0, Math.cos(a) * ring[0]); C.push(0.3 * ring[2], 0.7 * ring[2], 1.0 * ring[2]); S.push(3.2); }
     });
     lift.add(points(P, C, S));
   })();
@@ -213,18 +222,26 @@ export async function openLibrary(opts) {
   const wingL = new THREE.Group(), wingR = new THREE.Group();
   wingL.position.set(0.27, 0.78, -0.02); wingR.position.set(-0.27, 0.78, -0.02); owl.add(wingL); owl.add(wingR);
   const CY = [0.56, 0.86, 1.0], AMB = [1.0, 0.8, 0.45];
+  // Invisible depth-only shells just inside the particle surfaces, so the owl's far side is hidden.
+  const occl = new THREE.MeshBasicMaterial({ colorWrite: false });
+  function shell(parent, x, y, z, rx, ry, rz) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), occl);
+    m.position.set(x, y, z); m.scale.set(rx * 0.95, ry * 0.95, rz * 0.95); m.renderOrder = -1; parent.add(m);
+  }
+  shell(owl, 0, 0.55, 0, 0.3, 0.4, 0.27);
+  shell(head, 0, 0.06, 0, 0.27, 0.23, 0.25);
   function ell(n, cx, cy, cz, rx, ry, rz, col, size, P, C, S, keep) {
     for (let i = 0; i < n; i++) {
       const u = r2() * 2 - 1, th = r2() * 6.283, s = Math.sqrt(1 - u * u);
       const x = s * Math.cos(th), y = u, z = s * Math.sin(th);
       if (keep && !keep(x, y, z)) continue;
-      const b = 0.55 + r2() * 0.45;
+      const b = 0.4 + r2() * 0.35;
       P.push(cx + x * rx, cy + y * ry, cz + z * rz); C.push(col[0] * b, col[1] * b, col[2] * b); S.push(size);
     }
   }
   (function () {
     let P = [], C = [], S = [];
-    ell(mobile ? 420 : 650, 0, 0.55, 0, 0.3, 0.4, 0.27, CY, 1.6, P, C, S);
+    ell(mobile ? 900 : 1500, 0, 0.55, 0, 0.3, 0.4, 0.27, CY, 1.6, P, C, S);
     // Chest feathers: rows of small chevrons.
     for (let r = 0; r < 6; r++) for (let k = -3; k <= 3; k++) {
       const y = 0.75 - r * 0.08, x = k * 0.05 + (r % 2) * 0.025, z = Math.sqrt(Math.max(0, 1 - (x / 0.3) ** 2 - ((y - 0.55) / 0.4) ** 2)) * 0.27 + 0.01;
@@ -232,9 +249,9 @@ export async function openLibrary(opts) {
     }
     for (let k = 0; k < 40; k++) { const s = k % 2 ? 1 : -1; P.push(s * (0.06 + r2() * 0.05), 0.13, 0.08 + r2() * 0.06); C.push(AMB[0] * 0.7, AMB[1] * 0.7, AMB[2] * 0.7); S.push(1.3); } // feet
     for (let k = 0; k < 60; k++) { P.push((r2() - 0.5) * 0.18, 0.18 - r2() * 0.12, -0.24 - r2() * 0.06); C.push(0.4, 0.65, 0.8); S.push(1.3); } // tail
-    owl.add(points(P, C, S));
+    owl.add(points(P, C, S, solidMat));
     P = []; C = []; S = [];
-    ell(mobile ? 300 : 460, 0, 0.06, 0, 0.27, 0.23, 0.25, CY, 1.6, P, C, S);
+    ell(mobile ? 650 : 1000, 0, 0.06, 0, 0.27, 0.23, 0.25, CY, 1.6, P, C, S);
     [-1, 1].forEach(function (s) {
       for (let k = 0; k < 70; k++) { // ear tufts
         const t = r2(); P.push(s * (0.15 + t * 0.07), 0.2 + t * 0.17, (r2() - 0.5) * 0.06); C.push(CY[0], CY[1], CY[2]); S.push(1.4);
@@ -243,24 +260,24 @@ export async function openLibrary(opts) {
         const a = k / 90 * 6.283; P.push(s * 0.105 + Math.cos(a) * 0.105, 0.07 + Math.sin(a) * 0.1, 0.205); C.push(0.75, 0.92, 1.0); S.push(1.3);
       }
     });
-    const headPts = points(P, C, S); head.add(headPts);
+    const headPts = points(P, C, S, solidMat); head.add(headPts);
     P = []; C = []; S = [];
     [-1, 1].forEach(function (s) {
       for (let k = 0; k < 46; k++) { const a = k / 46 * 6.283; P.push(s * 0.105 + Math.cos(a) * 0.05, 0.07 + Math.sin(a) * 0.05, 0.24); C.push(AMB[0], AMB[1], AMB[2]); S.push(1.8); }
       for (let k = 0; k < 14; k++) { P.push(s * 0.105 + (r2() - 0.5) * 0.03, 0.07 + (r2() - 0.5) * 0.03, 0.25); C.push(1, 1, 1); S.push(2.4); }
     });
-    const eyes = points(P, C, S); head.add(eyes); head.userData.eyes = eyes;
+    const eyes = points(P, C, S, solidMat); head.add(eyes); head.userData.eyes = eyes;
     P = []; C = []; S = [];
     for (let k = 0; k < 40; k++) { const t = r2(); P.push((r2() - 0.5) * 0.05 * (1 - t), 0.0 - t * 0.07, 0.24 + t * 0.05); C.push(AMB[0], AMB[1] * 0.9, AMB[2] * 0.7); S.push(1.5); }
-    head.add(points(P, C, S));
+    head.add(points(P, C, S, solidMat));
     [[wingL, 1], [wingR, -1]].forEach(function (w) {
       P = []; C = []; S = [];
-      for (let k = 0; k < (mobile ? 150 : 240); k++) {
+      for (let k = 0; k < (mobile ? 320 : 520); k++) {
         const v = r2(), u = r2(); // a curved feather fan hanging from the shoulder
         const y = -v * 0.62, x = w[1] * (0.03 + Math.sin(v * 2.6) * 0.07 * u), z = (u - 0.5) * 0.4 * (1 - v * 0.5);
         P.push(x, y, z); const b = 0.5 + 0.5 * (1 - v); C.push(CY[0] * b, CY[1] * b, CY[2] * b); S.push(1.5);
       }
-      w[0].add(points(P, C, S));
+      w[0].add(points(P, C, S, solidMat));
     });
   })();
 
@@ -397,7 +414,7 @@ export async function openLibrary(opts) {
     const w = window.innerWidth, h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.fov = w / h < 0.8 ? 74 : 60; camera.updateProjectionMatrix();
-    ptMat.uniforms.uPx.value = h * renderer.getPixelRatio() / 34;
+    ptMat.uniforms.uPx.value = h * renderer.getPixelRatio() / 105;
   }
   resize(); window.addEventListener("resize", resize);
 
@@ -424,6 +441,7 @@ export async function openLibrary(opts) {
     upV.set(fx * (1 - e), e, fz * (1 - e)).normalize();
     camera.position.copy(camPos); camera.up.copy(upV); camera.lookAt(look);
     depthBar.style.transform = "translateY(" + (S.t * 100).toFixed(1) + "%)";
+    scrollCue.classList.toggle("is-on", S.tT < 0.06 && S.t < 0.08);
 
     // Owl life: bob, flap when the lift moves fast, look at what you point at, blink.
     owl.position.y = 0.06 + Math.sin(t * 2.1) * 0.025;

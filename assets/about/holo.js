@@ -361,5 +361,202 @@
     });
   }
 
-  window.MindHolo = { gym: gym, run: run };
+  /* ---------- Reading & film: an ancient energy portal, with the owl peering into it ---------- */
+  // Owl as 3D points (same anatomy as the library's owl); parts: 0 body, 1 head, 2 left wing, 3 right wing.
+  function owlPoints(r) {
+    var P = [];
+    function ell(n, cx, cy, cz, rx, ry, rz, part, kind) {
+      for (var i = 0; i < n; i++) {
+        var u = r() * 2 - 1, th = r() * 6.2832, s = Math.sqrt(1 - u * u);
+        P.push([cx + s * Math.cos(th) * rx, cy + u * ry, cz + s * Math.sin(th) * rz, part, kind || 0]);
+      }
+    }
+    ell(900, 0, 0.55, 0, 0.3, 0.4, 0.27, 0);
+    for (var row = 0; row < 6; row++) for (var k = -3; k <= 3; k++) {
+      var y = 0.75 - row * 0.08, x = k * 0.05 + (row % 2) * 0.025;
+      P.push([x, y - Math.abs(k) * 0.008, Math.sqrt(Math.max(0, 1 - (x / 0.3) * (x / 0.3) - ((y - 0.55) / 0.4) * ((y - 0.55) / 0.4))) * 0.27 + 0.01, 0, 1]);
+    }
+    for (k = 0; k < 40; k++) P.push([(k % 2 ? 1 : -1) * (0.06 + r() * 0.05), 0.13, 0.08 + r() * 0.06, 0, 2]);
+    for (k = 0; k < 70; k++) P.push([(r() - 0.5) * 0.18, 0.18 - r() * 0.12, -0.24 - r() * 0.06, 0, 0]);
+    ell(620, 0, 1.06, 0, 0.27, 0.23, 0.25, 1);
+    [-1, 1].forEach(function (s) {
+      for (var i = 0; i < 80; i++) { var t = r(); P.push([s * (0.15 + t * 0.07), 1.2 + t * 0.17, (r() - 0.5) * 0.06, 1, 0]); }
+      for (i = 0; i < 90; i++) { var a = i / 90 * 6.2832; P.push([s * 0.105 + Math.cos(a) * 0.105, 1.07 + Math.sin(a) * 0.1, 0.205, 1, 1]); }
+      for (i = 0; i < 46; i++) { a = i / 46 * 6.2832; P.push([s * 0.105 + Math.cos(a) * 0.05, 1.07 + Math.sin(a) * 0.05, 0.24, 1, 2]); }
+      for (i = 0; i < 12; i++) P.push([s * 0.105 + (r() - 0.5) * 0.03, 1.07 + (r() - 0.5) * 0.03, 0.25, 1, 3]);
+    });
+    for (k = 0; k < 40; k++) { var t2 = r(); P.push([(r() - 0.5) * 0.05 * (1 - t2), 1.0 - t2 * 0.07, 0.24 + t2 * 0.05, 1, 2]); }
+    [[2, 1], [3, -1]].forEach(function (w) {
+      for (var i = 0; i < 300; i++) {
+        var v = r(), u = r();
+        P.push([w[1] * (0.27 + 0.03 + Math.sin(v * 2.6) * 0.07 * u), 0.78 - v * 0.62, -0.02 + (u - 0.5) * 0.4 * (1 - v * 0.5), w[0], 0]);
+      }
+    });
+    return P;
+  }
+
+  function portal(el, opts) {
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    cv.className = "portal-canvas"; cv.setAttribute("aria-hidden", "true");
+    el.insertBefore(cv, el.firstChild);
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var r = rnd(21), W = 0, H = 0, dpr = 1, raf = 0, alive = true, t0 = performance.now(), last = t0;
+    var hover = 0, hoverT = 0, flash = 0;
+    var owl = owlPoints(rnd(9));
+    // Portal ring stones, carved runes, and the swirl inside: all in portal units (radius 1).
+    var stones = [], runes = [], swirl = [], sparks = [], base = [];
+    for (var i = 0; i < 2600; i++) {
+      var a = r() * 6.2832, rr = 1 + (r() - 0.5) * 0.2 + (r() < 0.15 ? (r() - 0.5) * 0.14 : 0);
+      stones.push([a, rr, 0.35 + r() * 0.65]);
+    }
+    // Elder Futhark-style runes, as stroke lists in a unit box.
+    var GLYPHS = [
+      [[0, -1, 0, 1], [0, -0.6, 0.6, -1], [0, -0.1, 0.6, -0.5]],
+      [[0, -1, 0, 1], [0, -1, 0.5, -0.6], [0.5, -0.6, 0, -0.2], [0, -0.2, 0.55, 1]],
+      [[0, -1, 0, 1], [0, -0.5, 0.5, 0], [0.5, 0, 0, 0.5]],
+      [[0, -1, 0, 1], [0, -0.3, -0.55, -1], [0, -0.3, 0.55, -1]],
+      [[0, -1, 0.5, -0.4], [0.5, -0.4, 0, 0.2], [0, 0.2, -0.5, -0.4], [-0.5, -0.4, 0, -1], [0, 0.2, 0.5, 1], [0, 0.2, -0.5, 1]],
+      [[-0.5, -1, -0.5, 1], [0.5, -1, 0.5, 1], [-0.5, -1, 0.5, 1], [-0.5, 1, 0.5, -1]],
+      [[0, -1, 0, 1], [0, -1, -0.5, -0.4], [0, -1, 0.5, -0.4]],
+      [[0, -1, 0, 1], [0, -1, 0.5, -0.5], [0.5, -0.5, 0, 0], [0, 0, 0.5, 0.5], [0.5, 0.5, 0, 1]],
+      [[-0.5, -1, -0.5, 1], [0.5, -1, 0.5, 1], [-0.5, -1, 0.5, -0.2], [0.5, -1, -0.5, -0.2]],
+      [[-0.4, -1, 0.3, -0.3], [0.3, -0.3, -0.3, 0.3], [-0.3, 0.3, 0.4, 1]]
+    ];
+    for (i = 0; i < 14; i++) runes.push({ a: i / 14 * 6.2832 + 0.11, shape: GLYPHS[(i * 7) % GLYPHS.length] });
+    for (i = 0; i < 1700; i++) swirl.push([r() * 6.2832, Math.pow(r(), 0.7) * 0.86, 0.4 + r() * 1.2, r()]);
+    for (i = 0; i < 700; i++) base.push([(r() - 0.5) * 1.9, r(), r()]);
+
+    function size() {
+      var b = el.getBoundingClientRect();
+      W = Math.max(10, b.width); H = Math.max(10, b.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+    }
+    size();
+    var ro = window.ResizeObserver ? new ResizeObserver(size) : null;
+    if (ro) ro.observe(el);
+    el.addEventListener("pointerenter", function () { hoverT = 1; });
+    el.addEventListener("pointerleave", function () { hoverT = 0; });
+    el.addEventListener("focus", function () { hoverT = 1; });
+    el.addEventListener("blur", function () { hoverT = 0; });
+
+    function dot(x, y, s, c, a) {
+      if (a <= 0.01) return;
+      ctx.fillStyle = "rgba(" + c + "," + Math.min(1, a).toFixed(3) + ")";
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    function frame(now) {
+      if (!alive) return;
+      var dt = Math.min(0.05, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+      hover += (hoverT - hover) * Math.min(1, dt * 4);
+      flash = Math.max(0, flash - dt * 1.6);
+      var energy = 1 + hover * 0.9 + flash * 3;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+
+      // Layout: the portal stands right of centre, the owl watches it from the lower left.
+      var R = Math.min(W * 0.3, H * 0.33), cx = W * 0.6, cy = H * 0.44, groundY = cy + R * 1.22;
+
+      // Floor glow and the light the portal throws on it.
+      var g = ctx.createRadialGradient(cx, groundY, 0, cx, groundY, R * 2.2);
+      g.addColorStop(0, "rgba(90,170,255," + (0.16 * energy).toFixed(3) + ")"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.save(); ctx.translate(cx, groundY); ctx.scale(1, 0.22); ctx.translate(-cx, -groundY);
+      ctx.fillRect(cx - R * 2.2, groundY - R * 2.2, R * 4.4, R * 4.4); ctx.restore();
+      var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95);
+      core.addColorStop(0, "rgba(180,235,255," + (0.22 * energy).toFixed(3) + ")");
+      core.addColorStop(0.55, "rgba(70,120,255," + (0.12 * energy).toFixed(3) + ")");
+      core.addColorStop(1, "rgba(30,20,80,0)");
+      ctx.fillStyle = core; ctx.beginPath(); ctx.arc(cx, cy, R * 0.95, 0, 6.2832); ctx.fill();
+
+      // The swirl: particles orbit faster near the centre, drawn in a slow spiral.
+      var spin = t * (0.35 + hover * 0.5);
+      for (i = 0; i < swirl.length; i++) {
+        var s = swirl[i], rad = s[1], ang = s[0] + spin * (1.6 - rad) * s[2] + rad * 3.2;
+        var x = cx + Math.cos(ang) * rad * R, y = cy + Math.sin(ang) * rad * R;
+        var hue = rad < 0.3 ? "220,245,255" : rad < 0.6 ? "130,200,255" : (s[3] < 0.5 ? "150,120,255" : "110,170,255");
+        dot(x, y, rad < 0.25 ? 2 : 1.4, hue, (0.25 + 0.5 * (1 - rad)) * (0.7 + 0.3 * Math.sin(t * 3 + s[3] * 20)) * energy * 0.8);
+      }
+      // The stone ring with a lit inner edge.
+      for (i = 0; i < stones.length; i++) {
+        var st = stones[i], sx = cx + Math.cos(st[0]) * st[1] * R, sy = cy + Math.sin(st[0]) * st[1] * R;
+        var inner = st[1] < 1 ? (1 - st[1]) * 10 : 0;
+        dot(sx, sy, 1.3, inner > 0.4 ? "140,205,255" : "196,170,120", (0.18 + 0.32 * st[2]) * (inner > 0.4 ? energy * 0.9 : 1));
+      }
+      // Runes carved into the ring light up one after another.
+      ctx.lineWidth = 1.4; ctx.lineCap = "round";
+      for (i = 0; i < runes.length; i++) {
+        var rn = runes[i], ra = rn.a, glow = 0.25 + 0.75 * Math.pow(Math.max(0, Math.sin(t * 1.4 - i * 0.45)), 6);
+        glow = Math.min(1, glow * (0.8 + hover * 0.6));
+        var rx = cx + Math.cos(ra) * R * 1.0, ry = cy + Math.sin(ra) * R * 1.0, k = R * 0.045;
+        ctx.save(); ctx.translate(rx, ry); ctx.rotate(ra + Math.PI / 2);
+        ctx.strokeStyle = "rgba(255,205,120," + glow.toFixed(3) + ")";
+        ctx.beginPath();
+        rn.shape.forEach(function (sg) { ctx.moveTo(sg[0] * k, sg[1] * k * 1.25); ctx.lineTo(sg[2] * k, sg[3] * k * 1.25); });
+        ctx.stroke(); ctx.restore();
+      }
+      // Stone plinth under the ring.
+      for (i = 0; i < base.length; i++) {
+        var b = base[i], bx = cx + b[0] * R * (0.72 + b[1] * 0.25), by = cy + R * 1.06 + b[1] * R * 0.16;
+        dot(bx, by, 1.3, "196,170,120", 0.15 + b[2] * 0.25);
+      }
+      // Sparks escape the portal and drift out towards you.
+      var emit = (reduced ? 0 : 38) * energy * dt;
+      while (emit > 0) {
+        if (r() < emit) {
+          var ea = r() * 6.2832, er = 0.75 + r() * 0.25;
+          sparks.push({ x: Math.cos(ea) * er, y: Math.sin(ea) * er, vx: Math.cos(ea) * (0.12 + r() * 0.25), vy: Math.sin(ea) * (0.08 + r() * 0.2) - 0.05, z: 0, vz: 0.3 + r() * 0.6, life: 0, max: 2.5 + r() * 2.5, c: r() < 0.25 ? "255,210,140" : "150,215,255" });
+        }
+        emit -= 1;
+      }
+      for (i = sparks.length - 1; i >= 0; i--) {
+        var p = sparks[i];
+        p.life += dt; p.x += p.vx * dt * energy; p.y += (p.vy - 0.04) * dt * energy; p.z += p.vz * dt;
+        if (p.life > p.max) { sparks.splice(i, 1); continue; }
+        var fade = Math.min(1, p.life * 2) * (1 - p.life / p.max), sc = 1 + p.z * 0.6;
+        dot(cx + p.x * R * sc, cy + p.y * R * sc, 1.2 + p.z * 1.4, p.c, 0.85 * fade);
+      }
+
+      // The owl: three-quarter view from behind, head tilting as it studies the portal.
+      var oh = R * 0.95, ox = cx - R * 1.45, oy = groundY, tilt = Math.sin(t * 0.9) * 0.28 + Math.sin(t * 2.3) * 0.05;
+      var lean = hover * 0.12, hop = reduced ? 0 : Math.max(0, Math.sin(t * 0.55)) > 0.985 ? Math.sin((t * 0.55 % 6.2832) * 40) * 0.03 : 0;
+      var yaw = -2.25 + Math.sin(t * 0.4) * 0.08, headYaw = 0.35 + Math.sin(t * 0.7) * 0.12;
+      var cy0 = Math.cos(yaw), sy0 = Math.sin(yaw), chy = Math.cos(headYaw), shy = Math.sin(headYaw), ct = Math.cos(tilt), stt = Math.sin(tilt);
+      var flapA = hover * 0.25 * (0.5 + 0.5 * Math.sin(t * 9));
+      var blink = (t % 4.3) < 0.12;
+      for (i = 0; i < owl.length; i++) {
+        var q = owl[i], X = q[0], Y = q[1], Z = q[2], part = q[3], kind = q[4];
+        if (part === 1) {
+          if (kind >= 2 && blink) continue;
+          var hx = X, hy = Y - 0.95, hz = Z;
+          var x1 = hx * chy + hz * shy, z1 = -hx * shy + hz * chy;           // turn towards the portal
+          var x2 = x1 * ct - hy * stt, y2 = x1 * stt + hy * ct;              // curious tilt
+          X = x2; Y = y2 + 0.95; Z = z1;
+        } else if (part === 2 || part === 3) {
+          var sgn = part === 2 ? 1 : -1, px = X - sgn * 0.27, py = Y - 0.78, ca = Math.cos(flapA * sgn), sa = Math.sin(flapA * sgn);
+          X = sgn * 0.27 + px * ca - py * sa; Y = 0.78 + px * sa + py * ca;
+        }
+        Y += hop; Z += lean * Y;
+        var wx = X * cy0 + Z * sy0, wz = -X * sy0 + Z * cy0;
+        var pxs = ox + wx * oh, pys = oy - Y * oh - wz * oh * 0.08;
+        // Light from the portal warms the side of the owl that faces it.
+        var lit = Math.max(0, wx + 0.15) * 2.2;
+        var col = kind === 2 ? "255,205,120" : kind === 3 ? "255,255,255" : lit > 0.5 ? "170,225,255" : "120,195,245";
+        var alpha = (kind === 1 ? 0.75 : kind >= 2 ? 0.9 : 0.42) * (0.75 + Math.min(0.5, lit * 0.3)) * (wz > 0 ? 1 : 0.75);
+        dot(pxs, pys, kind >= 2 ? 1.6 : 1.25, col, alpha);
+      }
+      // Its little lift of light.
+      for (i = 0; i < 70; i++) { var la = i / 70 * 6.2832 + t * 0.4; dot(ox + Math.cos(la) * oh * 0.42, oy + 2 + Math.sin(la) * oh * 0.08, 1.4, "110,180,255", 0.35); }
+
+      ctx.globalCompositeOperation = "source-over";
+      if (!reduced) raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    var onClick = function () { flash = 1; hoverT = 1; setTimeout(function () { if (alive && opts.onEnter) opts.onEnter(); }, 260); };
+    el.addEventListener("click", onClick);
+    return function () { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); el.removeEventListener("click", onClick); };
+  }
+
+  window.MindHolo = { gym: gym, run: run, portal: portal };
 })();
