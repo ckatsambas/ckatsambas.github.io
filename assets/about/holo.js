@@ -521,7 +521,8 @@
       // The owl: three-quarter view from behind, head tilting as it studies the portal.
       var oh = R * 0.95, ox = cx - R * 1.45, oy = groundY, tilt = Math.sin(t * 0.9) * 0.28 + Math.sin(t * 2.3) * 0.05;
       var lean = hover * 0.12, hop = reduced ? 0 : Math.max(0, Math.sin(t * 0.55)) > 0.985 ? Math.sin((t * 0.55 % 6.2832) * 40) * 0.03 : 0;
-      var yaw = -2.25 + Math.sin(t * 0.4) * 0.08, headYaw = 0.35 + Math.sin(t * 0.7) * 0.12;
+      // Body turned three-quarters away from you towards the portal; the head turns a little further to study it.
+      var yaw = 2.1 + Math.sin(t * 0.4) * 0.06, headYaw = -0.4 + Math.sin(t * 0.7) * 0.12;
       var cy0 = Math.cos(yaw), sy0 = Math.sin(yaw), chy = Math.cos(headYaw), shy = Math.sin(headYaw), ct = Math.cos(tilt), stt = Math.sin(tilt);
       var flapA = hover * 0.25 * (0.5 + 0.5 * Math.sin(t * 9));
       var blink = (t % 4.3) < 0.12;
@@ -539,6 +540,7 @@
         }
         Y += hop; Z += lean * Y;
         var wx = X * cy0 + Z * sy0, wz = -X * sy0 + Z * cy0;
+        if (part === 1 && kind >= 1 && wz < -0.12) continue;   // face details on the far side stay hidden
         var pxs = ox + wx * oh, pys = oy - Y * oh - wz * oh * 0.08;
         // Light from the portal warms the side of the owl that faces it.
         var lit = Math.max(0, wx + 0.15) * 2.2;
