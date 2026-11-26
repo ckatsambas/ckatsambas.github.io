@@ -601,3 +601,32 @@ a.pcard:hover .pcard-cta span { transform: translateX(4px); }
 .portal.is-loading { cursor: progress; }
 @keyframes portal-cta { 50% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .portal-cta { animation: none; } }
+
+/* Music: stage window and record carousel */
+.music-show { width: 100%; height: 100%; display: flex; flex-direction: column; gap: .4rem; min-height: 0; }
+.stage-win { position: relative; flex: 1 1 62%; min-height: 0; border-radius: 12px; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, #000 60%, transparent 100%); }
+.stage-holo { position: absolute; inset: 0; }
+.stage-canvas { display: block; }
+.carousel { position: relative; flex: 0 0 auto; height: clamp(150px, 26vh, 210px); outline: none; touch-action: pan-y; cursor: grab; user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%); }
+.carousel:focus-visible .disc[aria-selected="true"] .disc-v { box-shadow: 0 0 0 2px var(--m-glow), 0 10px 30px rgba(0, 0, 0, .6); }
+.disc { position: absolute; left: 50%; top: 50%; width: 132px; padding: 0; border: 0; background: none; color: #fff; text-align: center; transform-origin: 50% 50%; will-change: transform, opacity; transition: filter .3s; }
+.disc-v { display: block; width: 104px; height: 104px; margin: 0 auto .45rem; border-radius: 50%; position: relative;
+  background: radial-gradient(circle, var(--lc) 0 18%, #0b0b0d 18.5% 21%, transparent 21.5%), repeating-radial-gradient(circle, #141418 0 2px, #1d1d22 2px 3px), #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .06); transform: rotate(var(--spin, 0deg)); }
+.disc-v::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 20%, rgba(255, 255, 255, .12) 25%, transparent 30% 70%, rgba(255, 255, 255, .08) 75%, transparent 80%); }
+.disc-v i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #0b0b0d; }
+.disc b { display: block; font-family: var(--font-display); font-weight: 600; font-size: .9rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.disc small { display: block; font-size: .74rem; color: var(--m-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.disc em { display: block; font-style: normal; font-family: var(--font-mono); font-size: .66rem; color: #ff9ad6; letter-spacing: .06em; margin-top: .1rem; }
+.disc[aria-selected="false"] { filter: saturate(.6) brightness(.8); }
+.disc[aria-selected="true"] .disc-v { animation: disc-glow 2.4s ease-in-out infinite; }
+@keyframes disc-glow { 50% { box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 26px color-mix(in srgb, var(--lc) 45%, transparent); } }
+.song-now small { display: block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--m-muted); margin-bottom: .15rem; }
+@media (max-width: 760px) { .disc { width: 112px; } .disc-v { width: 86px; height: 86px; } .carousel { height: 165px; } }
+@media (prefers-reduced-motion: reduce) { .disc[aria-selected="true"] .disc-v { animation: none; } }
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 6/5) {
+  .mind--galaxy .mp-show.mp-fill:has(.music-show) { height: min(74vh, 620px); }
+}
+.disc b, .disc small, .disc em { opacity: var(--txt, 1); }

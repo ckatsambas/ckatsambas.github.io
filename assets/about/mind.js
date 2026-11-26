@@ -94,7 +94,7 @@
   // Swipe left or right on the panel (not on the interactive canvases) to switch.
   var sw0 = null;
   panel.addEventListener("pointerdown", function (e) {
-    sw0 = (e.pointerType === "touch" && !e.target.closest("canvas")) ? [e.clientX, e.clientY] : null;
+    sw0 = (e.pointerType === "touch" && !e.target.closest("canvas, .carousel")) ? [e.clientX, e.clientY] : null;
   });
   panel.addEventListener("pointerup", function (e) {
     if (!sw0) return;
@@ -158,15 +158,70 @@
       return stop;
     },
     music: function (el) {
-      var btn = el.querySelector(".song-load");
-      btn.addEventListener("click", function () {
-        var f = document.createElement("iframe");
-        f.src = "https://open.spotify.com/embed/track/6Qyc6fS4DsZjB2mRW9DsQs?utm_source=generator&theme=0";
-        f.width = "100%"; f.height = "152"; f.loading = "lazy"; f.title = "Iris by The Goo Goo Dolls on Spotify";
-        f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-        f.style.border = "0"; f.style.borderRadius = "12px";
-        btn.replaceWith(f);
+      // Stage window on top, a ring of records underneath. The record in front sets the band's song.
+      var stage = window.MindHolo && window.MindHolo.band ? window.MindHolo.band(el.querySelector(".stage-holo")) : null;
+      var car = el.querySelector(".carousel"), discs = Array.prototype.slice.call(car.querySelectorAll(".disc")), N = discs.length;
+      var pos = 0, target = 0, vel = 0, raf = 0, alive = true, sel = -1, frame = null, dragX = null, wheelLock = 0;
+      var btn = el.querySelector(".song-load"), tEl = el.querySelector(".song-t"), aEl = el.querySelector(".song-a");
+      function wrap(i) { return ((i % N) + N) % N; }
+      function select(i) {
+        i = wrap(i); if (i === sel) return; sel = i;
+        discs.forEach(function (d, k) { d.setAttribute("aria-selected", k === i); d.tabIndex = k === i ? 0 : -1; });
+        tEl.textContent = discs[i].querySelector("b").textContent; aEl.textContent = discs[i].querySelector("small").textContent;
+        if (stage) stage.setSong(i);
+        if (frame) frame.src = "https://open.spotify.com/embed/track/" + discs[i].dataset.sp + "?utm_source=generator&theme=0";
+      }
+      function layout() {
+        var w = car.clientWidth, R = Math.min(w * 0.6, 560);
+        for (var k = 0; k < N; k++) {
+          var d = k - pos; d = d - Math.round(d / N) * N;            // shortest way round the ring
+          var a = d / N * Math.PI * 2, x = Math.sin(a) * R, depth = Math.cos(a);
+          var sc = 0.55 + 0.45 * Math.max(0, depth), op = Math.max(0, Math.min(1, (depth + 0.35) * 1.4));
+          var el2 = discs[k];
+          el2.style.transform = "translate(-50%, -50%) translateX(" + x.toFixed(1) + "px) scale(" + sc.toFixed(3) + ")";
+          el2.style.opacity = op.toFixed(3); el2.style.zIndex = String(Math.round(depth * 100) + 100);
+          el2.style.visibility = op < 0.02 ? "hidden" : "visible";
+          el2.style.setProperty("--spin", ((pos * 40) % 360).toFixed(1) + "deg");
+          el2.style.setProperty("--txt", Math.max(0, Math.min(1, (depth - 0.72) * 4)).toFixed(2));   // only the front records show their titles
+        }
+      }
+      function tick() {
+        if (!alive) return;
+        if (dragX === null) { var f = target - pos; vel = vel * 0.78 + f * 0.09; pos += vel; if (Math.abs(f) < 0.002 && Math.abs(vel) < 0.002) { pos = target; } }
+        layout(); select(Math.round(pos));
+        raf = requestAnimationFrame(tick);
+      }
+      function go(i) { target = i; }
+      car.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        var now = performance.now(); if (now < wheelLock) return; wheelLock = now + 160;
+        var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; go(Math.round(target) + (d > 0 ? 1 : -1));
+      }, { passive: false });
+      car.addEventListener("pointerdown", function (e) { dragX = { x: e.clientX, p: pos, moved: 0 }; car.setPointerCapture(e.pointerId); });
+      car.addEventListener("pointermove", function (e) {
+        if (!dragX) return; var dx = e.clientX - dragX.x; dragX.moved = Math.max(dragX.moved, Math.abs(dx));
+        pos = dragX.p - dx / Math.max(80, car.clientWidth * 0.16);
       });
+      function endDrag(e) {
+        if (!dragX) return; var moved = dragX.moved; dragX = null; vel = 0;
+        if (moved < 6) { var hit = document.elementFromPoint(e.clientX, e.clientY), d = hit && hit.closest(".disc"); if (d) { var k = +d.dataset.i, off = k - pos; off = off - Math.round(off / N) * N; go(Math.round(pos + off)); return; } }
+        go(Math.round(pos));
+      }
+      car.addEventListener("pointerup", endDrag);
+      car.addEventListener("pointercancel", function () { dragX = null; go(Math.round(pos)); });
+      car.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(Math.round(target) + (e.key === "ArrowRight" ? 1 : -1)); }
+      });
+      btn.addEventListener("click", function () {
+        frame = document.createElement("iframe");
+        frame.src = "https://open.spotify.com/embed/track/" + discs[sel < 0 ? 0 : sel].dataset.sp + "?utm_source=generator&theme=0";
+        frame.width = "100%"; frame.height = "152"; frame.loading = "lazy"; frame.title = "Song player on Spotify";
+        frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        frame.style.border = "0"; frame.style.borderRadius = "12px";
+        btn.replaceWith(frame);
+      });
+      select(0); layout(); raf = requestAnimationFrame(tick);
+      return function () { alive = false; cancelAnimationFrame(raf); if (stage) stage.stop(); };
     }
   };
 

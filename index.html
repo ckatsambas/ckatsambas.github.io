@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Christos Katsampas – Personal Project Portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=125e9849f8">
+<link rel="stylesheet" href="assets/style.css?v=2fda33588c">
 </head>
 <body>
 <header class="site-head">
@@ -271,26 +271,28 @@
       <p class="mp-kicker">07 &middot; Music</p>
       <h3 tabindex="-1">Rock &amp; jazz</h3>
       <ul class="bands"><li>Pink Floyd</li><li>Radiohead</li><li>Mazzy Star</li></ul>
+      <p class="mp-note">My most played songs, plus one guitar solo I keep coming back to. Spin the records; the band plays along.</p>
       <div class="song">
-        <p><b>Iris</b> &middot; my number one</p>
+        <p class="song-now"><small>Now on stage</small><b class="song-t">While My Guitar Gently Weeps</b> &middot; <span class="song-a">The Beatles</span></p>
         <button type="button" class="song-load">Play it here <small>(loads Spotify&rsquo;s player)</small></button>
       </div>
       <a class="spotify-link" href="https://open.spotify.com/user/bo5uffshhjt8mot727a4kmns6" target="_blank" rel="noopener">My Spotify profile <span aria-hidden="true">&nearr;</span></a>
     </div>
-    <div class="mp-show">
-      <div class="songs-box">
-        <p class="shelf-label">Most played, all time</p>
-        <ol class="top-songs">
-<li style="--w:1.000;--i:0"><span class="ts-rank">01</span><a class="ts-song" href="https://open.spotify.com/search/Iris%20The%20Goo%20Goo%20Dolls" target="_blank" rel="noopener"><b>Iris</b><small>The Goo Goo Dolls</small></a><span class="ts-n"><b>360</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.831;--i:1"><span class="ts-rank">02</span><a class="ts-song" href="https://open.spotify.com/search/K.%20Cigarettes%20After%20Sex" target="_blank" rel="noopener"><b>K.</b><small>Cigarettes After Sex</small></a><span class="ts-n"><b>299</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.789;--i:2"><span class="ts-rank">03</span><a class="ts-song" href="https://open.spotify.com/search/My%20Kind%20of%20Woman%20Mac%20DeMarco" target="_blank" rel="noopener"><b>My Kind of Woman</b><small>Mac DeMarco</small></a><span class="ts-n"><b>284</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.728;--i:3"><span class="ts-rank">04</span><a class="ts-song" href="https://open.spotify.com/search/Jigsaw%20Falling%20Into%20Place%20Radiohead" target="_blank" rel="noopener"><b>Jigsaw Falling Into Place</b><small>Radiohead</small></a><span class="ts-n"><b>262</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.683;--i:4"><span class="ts-rank">05</span><a class="ts-song" href="https://open.spotify.com/search/Coming%20Back%20to%20You%20Leonard%20Cohen" target="_blank" rel="noopener"><b>Coming Back to You</b><small>Leonard Cohen</small></a><span class="ts-n"><b>246</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.678;--i:5"><span class="ts-rank">06</span><a class="ts-song" href="https://open.spotify.com/search/Inner%20Light%20Shocking%20Lemon" target="_blank" rel="noopener"><b>Inner Light</b><small>Shocking Lemon</small></a><span class="ts-n"><b>244</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.628;--i:6"><span class="ts-rank">07</span><a class="ts-song" href="https://open.spotify.com/search/Linger%20The%20Cranberries" target="_blank" rel="noopener"><b>Linger</b><small>The Cranberries</small></a><span class="ts-n"><b>226</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.583;--i:7"><span class="ts-rank">08</span><a class="ts-song" href="https://open.spotify.com/search/Time%20After%20Time%20Cyndi%20Lauper" target="_blank" rel="noopener"><b>Time After Time</b><small>Cyndi Lauper</small></a><span class="ts-n"><b>210</b> plays</span><i class="ts-bar"></i></li>
-<li style="--w:0.564;--i:8"><span class="ts-rank">09</span><a class="ts-song" href="https://open.spotify.com/search/Shake%20Me%20Down%20Cage%20The%20Elephant" target="_blank" rel="noopener"><b>Shake Me Down</b><small>Cage The Elephant</small></a><span class="ts-n"><b>203</b> plays</span><i class="ts-bar"></i></li>
-        </ol>
+    <div class="mp-show mp-fill">
+      <div class="music-show">
+        <div class="stage-win"><div class="stage-holo"></div></div>
+        <div class="carousel" role="listbox" aria-label="Songs" tabindex="0">
+        <button type="button" class="disc" role="option" aria-selected="true" data-i="0" data-sp="389QX9Q1eUOEZ19vtzzI9O" style="--lc:#b98bff"><span class="disc-v" aria-hidden="true"><i></i></span><b>While My Guitar Gently Weeps</b><small>The Beatles</small><em>The solo</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="1" data-sp="6Qyc6fS4DsZjB2mRW9DsQs" style="--lc:#5a96ff"><span class="disc-v" aria-hidden="true"><i></i></span><b>Iris</b><small>The Goo Goo Dolls</small><em>360 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="2" data-sp="2xGjfbXZnI8uQDhukoQURQ" style="--lc:#d296be"><span class="disc-v" aria-hidden="true"><i></i></span><b>K.</b><small>Cigarettes After Sex</small><em>299 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="3" data-sp="38tfi9dtBQQ5Wyt7EL0G3z" style="--lc:#ff965a"><span class="disc-v" aria-hidden="true"><i></i></span><b>My Kind of Woman</b><small>Mac DeMarco</small><em>284 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="4" data-sp="0YJ9FWWHn9EfnN0lHwbzvV" style="--lc:#50dcff"><span class="disc-v" aria-hidden="true"><i></i></span><b>Jigsaw Falling Into Place</b><small>Radiohead</small><em>262 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="5" data-sp="14jpNd0RHKKnIbepofxTJO" style="--lc:#ffc878"><span class="disc-v" aria-hidden="true"><i></i></span><b>Coming Back to You</b><small>Leonard Cohen</small><em>246 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="6" data-sp="1UTHKWPlGVoGZRzkzRdgXW" style="--lc:#ff4646"><span class="disc-v" aria-hidden="true"><i></i></span><b>Inner Light</b><small>Shocking Lemon</small><em>244 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="7" data-sp="3HHehSGzW9dhs2V7Sod4jX" style="--lc:#46d2be"><span class="disc-v" aria-hidden="true"><i></i></span><b>Linger</b><small>The Cranberries</small><em>226 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="8" data-sp="7o9uu2GDtVDr9nsR7ZRN73" style="--lc:#ff8caa"><span class="disc-v" aria-hidden="true"><i></i></span><b>Time After Time</b><small>Cyndi Lauper</small><em>210 plays</em></button>
+        <button type="button" class="disc" role="option" aria-selected="false" data-i="9" data-sp="6Ks0lh8Y1XUpgmtkfKD7hH" style="--lc:#78e68c"><span class="disc-v" aria-hidden="true"><i></i></span><b>Shake Me Down</b><small>Cage The Elephant</small><em>203 plays</em></button>
+        </div>
       </div>
     </div>
   </template>
@@ -312,7 +314,7 @@
     <p><a href="LICENSE.txt">Licence</a> &middot; <a href="index.html">All projects</a></p>
   </div>
 </footer>
-<script src="assets/about/holo.js?v=f31a00c735" defer></script>
-<script src="assets/about/mind.js?v=bc70e56c64" defer></script>
+<script src="assets/about/holo.js?v=16de50d88a" defer></script>
+<script src="assets/about/mind.js?v=f179bdffb5" defer></script>
 </body>
 </html>
