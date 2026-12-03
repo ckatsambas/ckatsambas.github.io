@@ -17,7 +17,7 @@
   var COLORS = [[0.95, 0.93, 0.88], [1.0, 0.55, 0.38], [0.49, 0.94, 0.69], [0.56, 0.86, 1.0],
                 [0.77, 0.61, 1.0], [1.0, 0.82, 0.48], [1.0, 0.48, 0.78]];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LIB_V = "7f34b078db", pauseMind = null;
+  var LIB_V = "eb7d0edcd4", pauseMind = null;
   var panelCleanup = null, swapToken = 0;
   var NAMES = stars.map(function (b) { return b.querySelector("b").textContent; });
   var swPrev = root.querySelector(".msw-prev"), swNext = root.querySelector(".msw-next"), swCount = root.querySelector(".msw-count");
