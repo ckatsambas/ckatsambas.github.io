@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrowthRadar: European Chemicals</title>
+<meta name="description" content="Sector study of ten European specialty chemical companies: SQL database, Monte Carlo margin-risk model, interactive dashboard and strategy memo, with Syensqo as the focus case.">
+<meta name="author" content="Christos Katsampas">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta property="og:title" content="GrowthRadar">
+<meta property="og:description" content="Sector study of ten European specialty chemical companies: SQL database, Monte Carlo margin-risk model, interactive dashboard and strategy memo, with Syensqo as the focus case.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christos Katsampas – Portfolio">
+<meta property="og:image" content="https://ckatsambas.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christos Katsampas – Personal Project Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=304beacf84">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">HOME</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#mind">Beyond work</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <header class="case-head">
+    <p class="crumb"><a href="../index.html#work">Projects</a> / P-03</p>
+    <h1>GrowthRadar</h1>
+    <p class="lede">Which end markets and business models still grow profitably in a European chemicals market squeezed by energy costs and weak demand, and where should Syensqo put its next euro? A sector study of ten listed specialty chemical companies, run end to end from reported data to a strategy memo.</p>
+  </header>
+  <div class="case-body">
+    <article class="case-main">
+
+<section class="access">
+  <h2>Open the project</h2>
+  <p>The dashboard is live and the full pipeline is open source: the data, the SQL, the model and the tests.</p>
+  <ul class="file-list"><li><a class="file-link" href="https://ckatsambas.github.io/GrowthRadar/" target="_blank" rel="noopener">Live dashboard</a><span>Scorecard, end markets, energy and carbon, Syensqo deep dive</span></li>
+<li><a class="file-link" href="https://github.com/ckatsambas/GrowthRadar" target="_blank" rel="noopener">Code and data on GitHub</a><span>Python pipeline, 10 SQL queries, tests, methodology</span></li></ul>
+</section>
+<section>
+  <h2>The question</h2>
+  <p>European chemicals are under pressure from high gas and carbon prices and weak demand. Syensqo, spun off from Solvay in 2023 as a pure specialty company, is reviewing where to invest. I compared it with nine listed peers (Solvay, Arkema, Evonik, BASF, Lanxess, Umicore, Wacker Chemie, Clariant and Croda) to test one question directly: does specialisation still pay, and which of Syensqo's businesses deserve the next euro?</p>
+</section>
+<section>
+  <h2>Method</h2>
+  <ul>
+    <li><b>Data.</b> Sales, EBITDA and capex by company and segment for FY2024 and FY2025, copied from company reports. Every row carries its source link; CHF and GBP figures are converted with ECB rates.</li>
+    <li><b>Database.</b> Validated inputs load into a SQLite database. Rows that fail a rule (missing source, EBITDA above sales, unknown code) are logged and skipped.</li>
+    <li><b>Analysis.</b> Ten SQL queries: scorecard, peer median, sales and margin by end market, a 34-segment league table, the specialisation test, capital intensity, margin resilience and carbon intensity.</li>
+    <li><b>Risk model.</b> A 20,000-path Monte Carlo on correlated gas (TTF) and carbon (EUA) price shocks gives each company's EBITDA-at-risk, with a cost pass-through sensitivity at 20, 50 and 80%.</li>
+    <li><b>Output.</b> An interactive dashboard rebuilt and deployed on every push, and a strategy memo for Syensqo.</li>
+  </ul>
+  <p>The pipeline runs on the Python standard library only, with unit and end-to-end tests in GitHub Actions. Estimates are labelled as estimates, and a demo mode uses fictional companies, so no invented number ever appears under a real company's name.</p>
+</section>
+<section>
+  <h2>Findings (FY2025)</h2>
+  <div class="metrics">
+    <div class="metric"><b>20.6%</b><span>Syensqo EBITDA margin, 4th of 10</span></div>
+    <div class="metric"><b>+4.8 pp</b><span>Above the peer median, down from +6.5 pp</span></div>
+    <div class="metric"><b>1.3%</b><span>Of EBITDA lost to the 2026 gas spike, vs 5.3% for BASF</span></div>
+    <div class="metric"><b>~&euro;160m</b><span>A year freed if capex fell to the peer median</span></div>
+  </div>
+  <ul>
+    <li><b>Two businesses in one.</b> Materials earns 28.4%, second of 34 peer segments; Performance &amp; Care earns 17.8%, twelfth, below Clariant Care Chemicals.</li>
+    <li><b>Specialisation pays on average</b> (16.3% against 9.4% for diversified groups), but the spread inside specialty (9&ndash;23%) is wider than the gap.</li>
+    <li><b>Energy is a Syensqo advantage.</b> It has the lowest European production share in the set and about half BASF's carbon per euro of EBITDA.</li>
+  </ul>
+</section>
+  <figure>
+    <img src="../assets/img/gr-scorecard.jpg" alt="Scorecard: EBITDA margin by company for FY2025 with FY2024 ticks, and the specialisation test" width="1440" height="1117" loading="lazy">
+    <figcaption>Scorecard: margins against the peer median, and whether specialisation pays.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/gr-markets.jpg" alt="End-market bubble chart of growth against implied margin, with Syensqo's end-market mix" width="1440" height="1117" loading="lazy">
+    <figcaption>End markets: which still grow and which pay, with each company's mix.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/gr-energy.jpg" alt="Energy and carbon panel with sliders for gas price, carbon price, pass-through and free allowances" width="1440" height="1117" loading="lazy">
+    <figcaption>Energy and carbon: what-if sliders for a price shock, the Monte Carlo EBITDA-at-risk and carbon per euro of EBITDA.</figcaption>
+  </figure>
+<section>
+  <h2>Recommendation</h2>
+  <p>Concentrate the next euro on Materials (composites, aerospace and defence, semiconductor materials). Settle the Performance &amp; Care review using Clariant Care's 19.3% margin as the hurdle. Bring capex down from 9.8% to about 7% of sales.</p>
+</section>
+  <figure>
+    <img src="../assets/img/gr-syensqo.jpg" alt="Syensqo deep dive: every peer segment ranked by margin, with Syensqo's segments highlighted" width="1440" height="1117" loading="lazy">
+    <figcaption>Syensqo deep dive: all 34 peer segments ranked, and where Syensqo stands.</figcaption>
+  </figure>
+<section>
+  <p class="eyebrow">Independent student project. Not affiliated with or endorsed by any company named. Not investment advice.</p>
+</section>
+    </article>
+    <aside class="spec" aria-label="Project facts"><dl><div><dt>Status</dt><dd><span class="chip ok">Complete</span></dd></div>
+<div><dt>Data as of</dt><dd>11 Dec 2026 (FY2024&ndash;FY2025)</dd></div>
+<div><dt>Coverage</dt><dd>10 European specialty chemical companies; focus Syensqo</dd></div>
+<div><dt>Stack</dt><dd>Python, SQLite / SQL, Monte Carlo, HTML dashboard, GitHub Actions</dd></div>
+<div><dt>Deliverable</dt><dd>Database, risk model, dashboard, strategy memo</dd></div>
+<div><dt>Access</dt><dd><span class="chip open">Open source</span></dd></div>
+<div><dt>Links</dt><dd><a href="https://ckatsambas.github.io/GrowthRadar/" target="_blank" rel="noopener">Dashboard</a> &middot; <a href="https://github.com/ckatsambas/GrowthRadar" target="_blank" rel="noopener">GitHub</a></dd></div></dl></aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects"><a href="energy-sector-pro.html">&larr; Energy Sector PRO</a><a href="thesis-shipping.html">Decarbonisation Navigator &rarr;</a></nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>&copy; 2026 Christos Katsampas. All rights reserved. Text, figures, screenshots and models on this site may not be copied, republished or used commercially without written permission.</p>
+    <p><a href="../LICENSE.txt">Licence</a> &middot; <a href="../index.html">All projects</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
