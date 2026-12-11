@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T-Assets: EU Tokenized Funds</title>
+<meta name="description" content="Market database of EU tokenized funds and digital bonds, and a launch strategy for a mid-sized Luxembourg management company.">
+<meta name="author" content="Christos Katsampas">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta property="og:title" content="T-Assets">
+<meta property="og:description" content="Market database of EU tokenized funds and digital bonds, and a launch strategy for a mid-sized Luxembourg management company.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christos Katsampas – Portfolio">
+<meta property="og:image" content="https://ckatsambas.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christos Katsampas – Personal Project Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=304beacf84">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">HOME</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#mind">Beyond work</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <header class="case-head">
+    <p class="crumb"><a href="../index.html#work">Projects</a> / P-04</p>
+    <h1>T-Assets: EU tokenized funds</h1>
+    <p class="lede">How should a mid-sized Luxembourg management company launch its first tokenized fund, and when? A sourced database of every EU tokenized fund and digital bond, a SQL pipeline, and a launch strategy with a scored choice of routes and a roadmap.</p>
+  </header>
+  <div class="case-body">
+    <article class="case-main">
+
+<section class="access">
+  <h2>Open the project</h2>
+  <p>The website is live and the full project is open source: the database, the pipeline, the SQL and the reports.</p>
+  <ul class="file-list"><li><a class="file-link" href="https://ckatsambas.github.io/T-Assets/" target="_blank" rel="noopener">Live website</a><span>Charts, scoring with weight sliders, searchable database</span></li>
+<li><a class="file-link" href="https://ckatsambas.github.io/T-Assets/memo.html" target="_blank" rel="noopener">Strategy memo</a><span>Recommendation, client, options, roadmap, risks</span></li>
+<li><a class="file-link" href="https://github.com/ckatsambas/T-Assets" target="_blank" rel="noopener">Code and data on GitHub</a><span>Python pipeline, 13 SQL queries, tests</span></li></ul>
+</section>
+  <figure>
+    <img src="../assets/img/ta-hero.jpg" alt="T-Assets website opening view: the question, the answer and the size of the database" width="1440" height="900" loading="lazy">
+    <figcaption>The question and the answer, on one screen.</figcaption>
+  </figure>
+<section>
+  <h2>The question</h2>
+  <p>Luxembourg confirmed in October 2026 that funds may issue units directly on a blockchain, and large managers such as BlackRock and Aviva have started adding tokenized share classes. The client is a fictional Luxembourg management company with EUR 12bn under management and no tokenized product: big enough to fund one innovation project, too small to build its own platform. Which route should it take, and when?</p>
+</section>
+<section>
+  <h2>Method</h2>
+  <ul>
+    <li><b>Database.</b> 39 EU issuances, 16 tokenized funds and 23 digital bonds. Every row has a source link and a verification flag; unknown fields stay empty instead of being guessed.</li>
+    <li><b>Pipeline.</b> Extract, validate and load into a normalised SQLite database with 8 tables and 3 views, using only the Python standard library.</li>
+    <li><b>Analysis.</b> 13 SQL queries with CTEs, window functions and conditional aggregation: market by domicile, launches by year, fund structures, competitors, white space, distribution, bond issuers and settlement.</li>
+    <li><b>Strategy.</b> Four entry routes scored on six criteria, a four-phase roadmap with go/no-go gates, and a one-page regulatory brief.</li>
+    <li><b>Website.</b> Interactive charts, weight sliders that re-rank the routes and a searchable database, open to anyone without an account. 13 tests run in GitHub Actions on every push.</li>
+  </ul>
+</section>
+<section>
+  <h2>Findings (December 2026)</h2>
+  <div class="metrics">
+    <div class="metric"><b>47%</b><span>Of EU tokenized funds are in Luxembourg (7 of 15)</span></div>
+    <div class="metric"><b>7</b><span>Fund launches in 2026, up from 3 in 2025</span></div>
+    <div class="metric"><b>16/16</b><span>Tokenized funds are cash products: no bond or equity funds yet</span></div>
+    <div class="metric"><b>EUR 4.5bn</b><span>Of digital bonds, 64% of it issued in 2026</span></div>
+  </div>
+</section>
+  <figure>
+    <img src="../assets/img/ta-market.jpg" alt="Market section: launches per year and where tokenized funds are domiciled" width="1440" height="900" loading="lazy">
+    <figcaption>The market: small, growing and anchored in Luxembourg.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/ta-whitespace.jpg" alt="White-space grid of product types against investor segments" width="1440" height="900" loading="lazy">
+    <figcaption>The white space: every EU tokenized fund is a cash product.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/ta-bonds.jpg" alt="Chart of every digital bond in the database by date and size" width="1440" height="900" loading="lazy">
+    <figcaption>Digital bonds: the settlement rails reached benchmark size in 2026.</figcaption>
+  </figure>
+<section>
+  <h2>Recommendation</h2>
+  <p>Add a tokenized share class to the existing euro money market fund, run through a Luxembourg control agent so the current administrator and depositary stay in place. Start with professional investors, decide in Q1 2027 and go live in Q3 2027. Keep a tokenized bond-fund class as phase 3, once the EU's DLT Pilot reform is agreed. The share class scores 4.40 out of 5, against 3.25 for a partner white label, 2.60 for a white-space product and 2.50 for a new native fund.</p>
+</section>
+  <figure>
+    <img src="../assets/img/ta-options.jpg" alt="Scoring section with a weight budget for six criteria and the ranking of four routes" width="1440" height="900" loading="lazy">
+    <figcaption>Entry options: set your own weights and the ranking updates.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/ta-roadmap.jpg" alt="Four-phase roadmap from 2027 to 2029 with go/no-go gates" width="1440" height="900" loading="lazy">
+    <figcaption>Roadmap: start cheap, learn, then differentiate.</figcaption>
+  </figure>
+<section>
+  <p class="eyebrow">Independent student project. The client company is fictional. Nothing here is investment or legal advice.</p>
+</section>
+    </article>
+    <aside class="spec" aria-label="Project facts"><dl><div><dt>Status</dt><dd><span class="chip ok">Complete</span></dd></div>
+<div><dt>Data as of</dt><dd>December 2026</dd></div>
+<div><dt>Coverage</dt><dd>39 EU issuances: 16 tokenized funds, 23 digital bonds</dd></div>
+<div><dt>Stack</dt><dd>Python, SQLite / SQL, HTML website, GitHub Actions</dd></div>
+<div><dt>Deliverable</dt><dd>Database, 13 queries, strategy memo, regulatory brief, website</dd></div>
+<div><dt>Access</dt><dd><span class="chip open">Open source</span></dd></div>
+<div><dt>Links</dt><dd><a href="https://ckatsambas.github.io/T-Assets/" target="_blank" rel="noopener">Website</a> &middot; <a href="https://github.com/ckatsambas/T-Assets" target="_blank" rel="noopener">GitHub</a></dd></div></dl></aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects"><a href="growth-radar.html">&larr; GrowthRadar</a><a href="thesis-shipping.html">Decarbonisation Navigator &rarr;</a></nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>&copy; 2026 Christos Katsampas. All rights reserved. Text, figures, screenshots and models on this site may not be copied, republished or used commercially without written permission.</p>
+    <p><a href="../LICENSE.txt">Licence</a> &middot; <a href="../index.html">All projects</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
