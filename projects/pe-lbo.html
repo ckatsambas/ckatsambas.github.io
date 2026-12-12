@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Vesta: PE Investment Case &amp; LBO</title>
+<meta name="description" content="Private equity investment case and LBO model: should a mid-market buyout fund acquire a European testing, inspection and certification company, at what price and with what structure?">
+<meta name="author" content="Christos Katsampas">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta property="og:title" content="Project Vesta: PE Investment Case &amp; LBO">
+<meta property="og:description" content="Private equity investment case and LBO model: should a mid-market buyout fund acquire a European testing, inspection and certification company, at what price and with what structure?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christos Katsampas – Portfolio">
+<meta property="og:image" content="https://ckatsambas.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christos Katsampas – Personal Project Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=304beacf84">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">HOME</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#mind">Beyond work</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <header class="case-head">
+    <p class="crumb"><a href="../index.html#work">Projects</a> / P-05</p>
+    <h1>Project Vesta: PE investment case &amp; LBO model</h1>
+    <p class="lede">Should a mid-market buyout fund acquire a European testing, inspection and certification (TIC) company, at what price, with what capital structure, and what has to go right to earn a 20% IRR? A full LBO model, an investment committee memo and the Python engine behind both.</p>
+  </header>
+  <div class="case-body">
+    <article class="case-main">
+
+<section class="access">
+  <h2>Read the full project</h2>
+  <p>These are complete, read-only copies. Each page carries a watermark, and the files are locked against editing and copying. In the workbook you can still change the scenario, the entry multiple, the add-on and the interest mode on the Assumptions sheet and watch the model recalculate. See the <a href="../LICENSE.txt">licence</a> for the terms of use.</p>
+  <ul class="file-list"><li><a class="file-link" href="../files/pe-lbo-investment-memo.pdf" target="_blank" rel="noopener">Investment Committee memorandum (PDF)</a><span>Recommendation, valuation, structure, returns, risks &middot; 9 pages</span></li>
+<li><a class="file-link" href="../files/pe-lbo-model.xlsx">LBO model (Excel, protected)</a><span>15 linked sheets &middot; ~1,200 live formulas &middot; key inputs open</span></li>
+<li><a class="file-link" href="../files/pe-lbo-source-code.pdf" target="_blank" rel="noopener">Python source code (PDF)</a><span>README + 10 scripts &middot; 48 pages</span></li></ul>
+  <div class="pdf-frame"><iframe src="../files/pe-lbo-investment-memo.pdf#view=FitH" title="Read-only document viewer" loading="lazy"></iframe></div>
+  <p class="eyebrow">On a phone, open the PDF with the links above.</p>
+</section>
+<section>
+  <h2>The question</h2>
+  <p>The target, Vesta Inspection Group, is a fictional European TIC company: asset-integrity inspection, certification and laboratory testing, with EUR 262m of revenue. The seller is guiding to 11.0x EBITDA. Every company-specific number is invented, but every market benchmark is real and sourced: peer trading multiples, precedent transactions, peer operating KPIs, interest rates and market size. The question is the one an investment committee asks: is this a deal at all, and at what price does it stop being one?</p>
+</section>
+<section>
+  <h2>The answer</h2>
+  <ul>
+    <li><b>Recommendation.</b> Proceed to phase 2, conditional and price-disciplined.</li>
+    <li><b>Bid.</b> EUR 333m enterprise value, 8.0x diligenced LTM EBITDA of EUR 41.6m.</li>
+    <li><b>Walk-away price.</b> EUR 345m (8.3x), where the base case returns exactly 20%.</li>
+    <li><b>Seller guidance of 11.0x.</b> The base IRR falls to 9.8% and the downside loses 28% of capital: do not chase.</li>
+    <li><b>Structure.</b> 4.5x debt (term loans A and B and subordinated notes) plus a EUR 35m revolver; 49% equity.</li>
+  </ul>
+</section>
+<section>
+  <h2>Results at the 8.0x bid</h2>
+  <div class="metrics">
+    <div class="metric"><b>21.6%</b><span>Base-case IRR after management incentive plan (2.66x)</span></div>
+    <div class="metric"><b>3.8% / 29.2%</b><span>Downside and upside IRR</span></div>
+    <div class="metric"><b>60%</b><span>Chance of an IRR of 20% or more (Monte Carlo)</span></div>
+    <div class="metric"><b>0.1%</b><span>Chance of losing capital</span></div>
+  </div>
+  <p>The key insight: intrinsic value (DCF 10.9x, listed peers 10.0x) is well above what a leveraged buyer can pay. With rates at 2026 levels, the 20% hurdle is more than twice the 8.8% cost of capital, so leverage adds little and price is the decisive variable. The biggest risk is the exit multiple: exiting at the 8.0x entry multiple cuts the base IRR to 15.8%.</p>
+</section>
+  <figure>
+    <img src="../assets/img/pe-football_field.jpg" alt="Football field chart of valuation ranges from trading comparables, precedent transactions, DCF and the LBO" width="1400" height="437" loading="lazy">
+    <figcaption>Valuation football field: what the business is worth against what a leveraged buyer can pay.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/pe-irr_by_price.jpg" alt="Investor IRR by entry price for the downside, base and upside scenarios" width="1400" height="575" loading="lazy">
+    <figcaption>IRR by entry price and scenario: the bid, the walk-away price, the market reference and the seller's guidance.</figcaption>
+  </figure>
+<section>
+  <h2>Method</h2>
+  <ul>
+    <li><b>Quality of earnings first.</b> Reported EBITDA of EUR 39.5m, management's EUR 46.1m and a diligenced EUR 41.6m, with each adjustment accepted or rejected and a reason. Unexecuted savings move into the value-creation plan, where they are haircut.</li>
+    <li><b>Value creation tied to drivers.</b> Five initiatives, each linked to an operating driver such as technician utilisation (71% to 75%), with ramp-up, one-off cost and a realisation haircut: 60% in the base case, 25% in the downside.</li>
+    <li><b>Three-statement operating model.</b> Income statement, cash flow and a balance sheet that balances, including the ATAD 30% interest cap and working capital.</li>
+    <li><b>Debt schedule.</b> Revolver, term loans A and B, subordinated notes, cash sweep and covenants with headroom and breach flags. The interest circularity is removed on economic grounds, with the classic circular method kept as an option.</li>
+    <li><b>Valuation.</b> DCF with CAPM-based WACC, real trading comparables and precedent transactions, and a closed-form reverse LBO for the maximum price.</li>
+    <li><b>Risk.</b> Two-way sensitivity grids, a scenario table, a risk register and a Monte Carlo of 9,000 simulated deals.</li>
+  </ul>
+  <p>A Python engine and the Excel workbook are built from the same assumptions file. A validation script recalculates the workbook in LibreOffice across seven cases and compares about 60 outputs each with the engine: the worst difference is 5&times;10<sup>&minus;13</sup>. 49 automated tests cover sources and uses, the debt schedule, IRR, the statements and Excel against Python.</p>
+</section>
+  <figure>
+    <img src="../assets/img/pe-qoe_bridge.jpg" alt="Quality-of-earnings bridge from reported to management to diligenced EBITDA" width="1400" height="570" loading="lazy">
+    <figcaption>Quality of earnings: from EUR 39.5m reported to EUR 41.6m diligenced EBITDA.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/pe-value_bridge.jpg" alt="Value-creation bridge from equity invested to investor proceeds" width="1400" height="575" loading="lazy">
+    <figcaption>Value-creation bridge, base case at 8.0x: where the EUR 116m of equity gain comes from.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/pe-heatmap_entry_exit.jpg" alt="Heatmap of IRR by entry and exit multiple" width="1106" height="646" loading="lazy">
+    <figcaption>IRR sensitivity to entry and exit multiples.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/pe-monte_carlo.jpg" alt="Distribution of IRR across 3,000 correlated draws per price point" width="1400" height="556" loading="lazy">
+    <figcaption>Monte Carlo: IRR distribution at the bid, at the market multiple and at the seller's guidance.</figcaption>
+  </figure>
+<section>
+  <p class="eyebrow">Vesta Inspection Group and all company-specific figures are fictional; market benchmarks are real and sourced. Built for portfolio and educational purposes. Not investment advice.</p>
+</section>
+    </article>
+    <aside class="spec" aria-label="Project facts"><dl><div><dt>Status</dt><dd><span class="chip ok">Complete</span></dd></div>
+<div><dt>Date</dt><dd>December 2026</dd></div>
+<div><dt>Deal</dt><dd>Fictional European TIC buyout; real market benchmarks</dd></div>
+<div><dt>Stack</dt><dd>Excel (15-sheet LBO), Python (pandas, NumPy, openpyxl), pytest, LibreOffice</dd></div>
+<div><dt>Deliverable</dt><dd>LBO model, 9-page IC memo, Python engine, 49 tests</dd></div>
+<div><dt>Access</dt><dd><span class="chip open">Read-only</span></dd></div>
+<div><dt>Licence</dt><dd><a href="../LICENSE.txt">All rights reserved</a></dd></div></dl></aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects"><a href="tokenized-funds.html">&larr; T-Assets</a><a href="thesis-shipping.html">Decarbonisation Navigator &rarr;</a></nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>&copy; 2026 Christos Katsampas. All rights reserved. Text, figures, screenshots and models on this site may not be copied, republished or used commercially without written permission.</p>
+    <p><a href="../LICENSE.txt">Licence</a> &middot; <a href="../index.html">All projects</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
