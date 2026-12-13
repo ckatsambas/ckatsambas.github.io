@@ -654,3 +654,23 @@ a.pcard:hover .pcard-cta span { transform: translateX(4px); }
 .toc-ch li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.5rem; padding: 0.3rem 0; border-top: 1px solid var(--rule); max-width: none; margin: 0; }
 .toc-ch li i { font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.15em; }
 .toc-note { font-size: var(--step--1); color: var(--muted); }
+
+/* Language menu */
+.nav { align-items: center; }
+.lang-menu { position: relative; display: inline-flex; }
+.lang-btn { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.35rem; margin: -0.25rem 0; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font: inherit; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { color: var(--ink); border-color: var(--rule); }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-btn svg { width: 1.05rem; height: 1.05rem; display: block; }
+.lang-list { position: absolute; right: 0; top: calc(100% + 0.45rem); z-index: 50; min-width: 9.5rem; margin: 0; padding: 0.3rem; list-style: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+.lang-list[hidden] { display: none; }
+.lang-list li { margin: 0; max-width: none; }
+.nav .lang-list a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.6rem; border-radius: 5px; color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.nav .lang-list a:hover, .nav .lang-list a:focus-visible { background: var(--accent-soft); outline: none; }
+.lang-list a small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.lang-list a[aria-current="true"] { color: var(--accent); }
+@media (max-width: 720px) {
+  .site-head .wrap { position: relative; }
+  .lang-menu { position: absolute; top: 1rem; right: max(16px, env(safe-area-inset-right, 0px)); }
+  .lang-btn { margin: 0; }
+}

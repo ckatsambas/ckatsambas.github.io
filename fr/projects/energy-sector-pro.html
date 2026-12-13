@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Energy Sector PRO</title>
+<meta content="Recherche quantitative sur les actions CEG, VST et CCJ : analyse factorielle, optimisation de portefeuille et simulation Monte Carlo." name="description"/>
+<meta content="Christos Katsampas" name="author"/>
+<meta content="index, follow, noai, noimageai" name="robots"/>
+<meta content="Energy Sector PRO" property="og:title"/>
+<meta content="Recherche quantitative sur les actions CEG, VST et CCJ : analyse factorielle, optimisation de portefeuille et simulation Monte Carlo." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="Christos Katsampas – Portfolio" property="og:site_name"/>
+<meta content="https://ckatsambas.github.io/assets/img/og-card.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Christos Katsampas – Portfolio de projets personnels" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/style.css?v=275e52f7e2" rel="stylesheet"/>
+<link href="https://ckatsambas.github.io/projects/energy-sector-pro.html" hreflang="en" rel="alternate"/><link href="https://ckatsambas.github.io/fr/projects/energy-sector-pro.html" hreflang="fr" rel="alternate"/><link href="https://ckatsambas.github.io/de/projects/energy-sector-pro.html" hreflang="de" rel="alternate"/><link href="https://ckatsambas.github.io/projects/energy-sector-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="../index.html">ACCUEIL</a>
+<nav aria-label="Principal" class="nav">
+<a href="../index.html#work">Projets</a>
+<a href="../index.html#mind">Au-delà du travail</a>
+<a href="../index.html#contact">Contact</a>
+<div class="lang-menu"><button aria-expanded="false" aria-haspopup="true" aria-label="Langue" class="lang-btn" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>FR</span></button><ul class="lang-list" hidden=""><li><a href="../../projects/energy-sector-pro.html" hreflang="en" lang="en">English<small>EN</small></a></li><li><a aria-current="true" href="../../fr/projects/energy-sector-pro.html" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="../../de/projects/energy-sector-pro.html" hreflang="de" lang="de">Deutsch<small>DE</small></a></li></ul></div>
+</nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<header class="case-head">
+<p class="crumb"><a href="../index.html#work">Projets</a> / P-02</p>
+<h1>Energy Sector PRO</h1>
+<p class="lede">Recherche quantitative sur trois actions portées par la demande d’électricité de l’IA : comparaison à l’indice de référence et analyse factorielle, optimisation moyenne-variance et simulation Monte Carlo à 10 000 trajectoires.</p>
+</header>
+<div class="case-body">
+<article class="case-main">
+<section class="access">
+<h2>Lire le projet complet</h2>
+<p>Ce sont des copies complètes en lecture seule. Chaque page porte un filigrane, et les fichiers sont verrouillés contre la modification et la copie. Voir la <a href="../../LICENSE.txt">licence</a> pour les conditions d’utilisation.</p>
+<ul class="file-list"><li><a class="file-link" href="../../files/energy-sector-pro-report.pdf" rel="noopener" target="_blank">Classeur de recherche (PDF)</a><span>Les 11 onglets · 22 pages</span></li>
+<li><a class="file-link" href="../../files/energy-sector-pro-source-code.pdf" rel="noopener" target="_blank">Code source Python (PDF)</a><span>README + 3 scripts · 26 pages</span></li>
+<li><a class="file-link" href="../../files/energy-sector-pro-workbook.xlsx" rel="noopener" target="_blank">Classeur actif (Excel, protégé)</a><span>Toutes les formules visibles · modification verrouillée</span></li></ul>
+<div class="pdf-frame"><iframe loading="lazy" src="../../files/energy-sector-pro-report.pdf#view=FitH" title="Read-only document viewer"></iframe></div>
+<p class="eyebrow">Sur téléphone, ouvrez le PDF avec les liens ci-dessus.</p>
+</section>
+<section>
+<h2>La question</h2>
+<p>La demande de l’IA et des centres de données a fait des producteurs d’électricité et du combustible nucléaire un thème de marché. Je voulais savoir comment se comporte réellement une poche de trois actions (Constellation Energy, Vistra, Cameco). Comment se compare-t-elle à l’indice de référence du secteur de l’énergie (XLE) ? Qu’est-ce qui la fait bouger ? Et à quoi ressemble l’éventail de ses résultats possibles, au-delà d’un seul objectif de cours haussier ou baissier ?</p>
+</section>
+<section>
+<h2>Méthode</h2>
+<ul>
+<li><b>Données.</b> Cours mensuels de janvier 2025 à septembre 2026 pour les trois actions, XLE et quatre facteurs macroéconomiques (pétrole WTI, gaz Henry Hub, taux américain à 10 ans, uranium au comptant), le tout à partir d’un seul fichier CSV.</li>
+<li><b>Risque.</b> Rendements, volatilité, ratios de Sharpe et de Sortino, perte maximale depuis le plus haut, et VaR/CVaR historiques à 95 % et 99 %.</li>
+<li><b>Indice de référence et facteurs.</b> Bêta, alpha de Jensen, tracking error, ratio d’information et taux de capture à la hausse et à la baisse par rapport à XLE, plus les sensibilités au pétrole, au gaz, à l’uranium et aux taux.</li>
+<li><b>Optimisation.</b> Une frontière moyenne-variance de 66 points qui identifie les portefeuilles de Sharpe maximal et de volatilité minimale.</li>
+<li><b>Simulation.</b> 10 000 trajectoires corrélées sur 12 mois (covariance décomposée par Cholesky) pour les pondérations recommandées 40/35/25.</li>
+</ul>
+<p>Un pipeline Python (pandas, NumPy, openpyxl) génère le classeur. Modifier le fichier de données et relancer deux scripts recalcule chaque statistique et chaque graphique.</p>
+</section>
+<section>
+<h2>Résultats</h2>
+<div class="metrics">
+<div class="metric"><b>+5.9%</b><span>Rendement médian à 12 mois</span></div>
+<div class="metric"><b>44%</b><span>Probabilité de perte</span></div>
+<div class="metric"><b>−46%</b><span>VaR simulée à 95 %</span></div>
+<div class="metric"><b>−54%</b><span>CVaR simulée à 95 %</span></div>
+</div>
+<h3>Éventail des résultats sur 12 mois</h3>
+<div class="chart"><svg aria-labelledby="fanT" role="img" viewbox="0 0 640 330"><title id="fanT">Monte Carlo fan chart: 12-month portfolio value, 5th to 95th percentile</title>
+<line class="grid" x1="52" x2="620" y1="274.8" y2="274.8"></line><text text-anchor="end" x="44" y="278.8">0.5×</text>
+<line class="grid" x1="52" x2="620" y1="198.7" y2="198.7"></line><text text-anchor="end" x="44" y="202.7">1.0×</text>
+<line class="grid" x1="52" x2="620" y1="122.6" y2="122.6"></line><text text-anchor="end" x="44" y="126.6">1.5×</text>
+<line class="grid" x1="52" x2="620" y1="46.4" y2="46.4"></line><text text-anchor="end" x="44" y="50.4">2.0×</text>
+<text text-anchor="middle" x="52.0" y="308">M0</text>
+<text text-anchor="middle" x="194.0" y="308">M3</text>
+<text text-anchor="middle" x="336.0" y="308">M6</text>
+<text text-anchor="middle" x="478.0" y="308">M9</text>
+<text text-anchor="middle" x="620.0" y="308">M12</text>
+<text text-anchor="middle" x="336.0" y="326">Months ahead</text>
+<polygon class="band-outer" points="52.0,198.7 99.3,167.8 146.7,152.3 194.0,139.0 241.3,126.7 288.7,116.6 336.0,106.7 383.3,95.2 430.7,83.5 478.0,74.8 525.3,61.8 572.7,51.6 620.0,41.4 620.0,268.8 572.7,267.1 525.3,265.7 478.0,263.0 430.7,259.9 383.3,256.9 336.0,253.4 288.7,250.5 241.3,246.4 194.0,241.4 146.7,235.6 99.3,226.9 52.0,198.7"></polygon>
+<polygon class="band-inner" points="52.0,198.7 99.3,185.5 146.7,179.3 194.0,174.4 241.3,170.2 288.7,166.3 336.0,162.4 383.3,159.2 430.7,155.2 478.0,150.6 525.3,146.3 572.7,141.8 620.0,139.5 620.0,229.2 572.7,228.4 525.3,227.3 478.0,225.9 430.7,225.0 383.3,223.4 336.0,221.6 288.7,220.2 241.3,218.4 194.0,215.8 146.7,213.1 99.3,209.2 52.0,198.7"></polygon>
+<line class="zero" x1="52" x2="620" y1="198.7" y2="198.7"></line>
+<polyline class="median" points="52.0,198.7 99.3,197.3 146.7,196.5 194.0,195.7 241.3,195.2 288.7,195.0 336.0,194.6 383.3,194.0 430.7,193.7 478.0,192.7 525.3,192.0 572.7,190.8 620.0,189.7"></polyline>
+<text class="" text-anchor="end" x="614.0" y="35.4">95th +103%</text>
+<text class="" text-anchor="end" x="614.0" y="133.5">75th +39%</text>
+<text class="label-strong" text-anchor="end" x="614.0" y="183.7">Median +6%</text>
+<text class="" text-anchor="end" x="614.0" y="223.2">25th -20%</text>
+<text class="" text-anchor="end" x="614.0" y="262.8">5th -46%</text>
+</svg></div>
+<p class="eyebrow" style="margin-top:.5rem">Bandes ombrées : 5e–95e et 25e–75e centiles. Ligne : médiane. La valeur du portefeuille part de 1,0×.</p>
+<h3>Distribution des rendements à 12 mois</h3>
+<div class="chart"><svg aria-labelledby="histT" role="img" viewbox="0 0 640 300"><title id="histT">Distribution of simulated 12-month portfolio returns, 10,000 paths</title>
+<line class="grid" x1="52" x2="620" y1="260.0" y2="260.0"></line><text text-anchor="end" x="44" y="264.0">0</text>
+<line class="grid" x1="52" x2="620" y1="199.0" y2="199.0"></line><text text-anchor="end" x="44" y="203.0">500</text>
+<line class="grid" x1="52" x2="620" y1="138.0" y2="138.0"></line><text text-anchor="end" x="44" y="142.0">1,000</text>
+<line class="grid" x1="52" x2="620" y1="77.0" y2="77.0"></line><text text-anchor="end" x="44" y="81.0">1,500</text>
+<line class="grid" x1="52" x2="620" y1="16.0" y2="16.0"></line><text text-anchor="end" x="44" y="20.0">2,000</text>
+<rect class="bar-loss" height="6.5" width="29.5" x="53.0" y="253.5"></rect>
+<rect class="bar-loss" height="72.5" width="29.5" x="84.5" y="187.5"></rect>
+<rect class="bar-loss" height="174.8" width="29.5" x="116.1" y="85.2"></rect>
+<rect class="bar-loss" height="222.2" width="29.5" x="147.6" y="37.8"></rect>
+<rect class="bar-gain" height="217.2" width="29.5" x="179.2" y="42.8"></rect>
+<rect class="bar-gain" height="174.6" width="29.5" x="210.7" y="85.4"></rect>
+<rect class="bar-gain" height="126.8" width="29.5" x="242.3" y="133.2"></rect>
+<rect class="bar-gain" height="85.9" width="29.5" x="273.8" y="174.1"></rect>
+<rect class="bar-gain" height="54.3" width="29.5" x="305.4" y="205.7"></rect>
+<rect class="bar-gain" height="31.8" width="29.5" x="336.9" y="228.2"></rect>
+<rect class="bar-gain" height="20.6" width="29.5" x="368.5" y="239.4"></rect>
+<rect class="bar-gain" height="12.4" width="29.5" x="400.0" y="247.6"></rect>
+<rect class="bar-gain" height="8.5" width="29.5" x="431.6" y="251.5"></rect>
+<rect class="bar-gain" height="4.5" width="29.5" x="463.1" y="255.5"></rect>
+<rect class="bar-gain" height="3.2" width="29.5" x="494.7" y="256.8"></rect>
+<rect class="bar-gain" height="2.1" width="29.5" x="526.2" y="257.9"></rect>
+<rect class="bar-gain" height="1.1" width="29.5" x="557.7" y="258.9"></rect>
+<rect class="bar-gain" height="0.5" width="29.5" x="589.3" y="259.5"></rect>
+<text text-anchor="middle" x="104.1" y="278">-50%</text>
+<text text-anchor="middle" x="187.3" y="278">+0%</text>
+<text text-anchor="middle" x="270.5" y="278">+50%</text>
+<text text-anchor="middle" x="353.8" y="278">+100%</text>
+<text text-anchor="middle" x="437.0" y="278">+150%</text>
+<text text-anchor="middle" x="520.2" y="278">+200%</text>
+<text text-anchor="middle" x="603.4" y="278">+250%</text>
+<line class="zero" x1="187.3" x2="187.3" y1="16" y2="260.0"></line>
+<text text-anchor="middle" x="336.0" y="296">12-month portfolio return</text>
+<text text-anchor="end" x="620" y="28">3 paths beyond +260% not shown</text>
+</svg></div>
+<p>La distribution est fortement asymétrique vers la droite. La moyenne (+14 %) se situe bien au-dessus de la médiane (+6 %), et près de la moitié des trajectoires perdent encore de l’argent. Un seul objectif de cours haussier, central et baissier masquerait cela.</p>
+<h3>Pourquoi je n’ai pas simplement suivi l’optimiseur</h3>
+<p>Sur cet échantillon, le portefeuille de Sharpe maximal est composé à 100 % de Cameco, le titre ayant la meilleure performance sur les 20 derniers mois. L’optimisation moyenne-variance sur si peu d’observations a tendance à se concentrer sur les gagnants récents. La recommandation (40 % CEG, 35 % VST, 25 % CCJ) sous-pondère délibérément Cameco en raison de la volatilité de ses résultats et de sa valorisation.</p>
+</section>
+<section>
+<h2>Limites</h2>
+<ul>
+<li>Vingt rendements mensuels forment un échantillon mince : chaque estimation indique une direction plutôt qu’une valeur précise.</li>
+<li>Les bêtas factoriels sont univariés, et les facteurs macroéconomiques sont corrélés entre eux.</li>
+<li>La simulation suppose des rendements normaux : elle ne capte ni les queues épaisses ni les changements de régime.</li>
+<li>Les séries du WTI et de l’uranium sont des approximations reconstituées et devraient être remplacées par un flux fournisseur avant tout usage réel.</li>
+</ul>
+<p><i>Il s’agit d’une recherche indépendante à des fins d’apprentissage et de discussion. Ce n’est pas un conseil en investissement.</i></p>
+</section>
+</article>
+<aside aria-label="Fiche du projet" class="spec"><dl><div><dt>Statut</dt><dd><span class="chip ok">Terminé</span></dd></div>
+<div><dt>Date du rapport</dt><dd>1 oct. 2026</dd></div>
+<div><dt>Périmètre</dt><dd>CEG, VST, CCJ face à XLE</dd></div>
+<div><dt>Technologies</dt><dd>Python (pandas, NumPy, openpyxl), Excel</dd></div>
+<div><dt>Livrable</dt><dd>Classeur Excel de 11 onglets + pipeline Python</dd></div>
+<div><dt>Accès</dt><dd><span class="chip open">Lecture seule</span></dd></div>
+<div><dt>Licence</dt><dd><a href="../../LICENSE.txt">Tous droits réservés</a></dd></div></dl></aside>
+</div>
+<nav aria-label="Autres projets" class="next-prev"><a href="financial-architect.html">← Financial Architect</a><a href="growth-radar.html">GrowthRadar →</a></nav>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<p>© 2026 Christos Katsampas. Tous droits réservés. Les textes, graphiques, captures d’écran et modèles de ce site ne peuvent être copiés, republiés ou utilisés commercialement sans autorisation écrite.</p>
+<p><a href="../../LICENSE.txt">Licence</a> · <a href="../index.html">Tous les projets</a></p>
+</div>
+</footer>
+<script defer="" src="../../assets/lang.js"></script>
+</body>
+</html>

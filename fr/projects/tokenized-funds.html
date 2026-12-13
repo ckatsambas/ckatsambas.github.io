@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>T-Assets : fonds tokenisés de l’UE</title>
+<meta content="Base de données des fonds tokenisés et obligations numériques de l’UE, et stratégie de lancement pour une société de gestion luxembourgeoise de taille moyenne." name="description"/>
+<meta content="Christos Katsampas" name="author"/>
+<meta content="index, follow, noai, noimageai" name="robots"/>
+<meta content="T-Assets" property="og:title"/>
+<meta content="Base de données des fonds tokenisés et obligations numériques de l’UE, et stratégie de lancement pour une société de gestion luxembourgeoise de taille moyenne." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="Christos Katsampas – Portfolio" property="og:site_name"/>
+<meta content="https://ckatsambas.github.io/assets/img/og-card.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Christos Katsampas – Portfolio de projets personnels" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/style.css?v=275e52f7e2" rel="stylesheet"/>
+<link href="https://ckatsambas.github.io/projects/tokenized-funds.html" hreflang="en" rel="alternate"/><link href="https://ckatsambas.github.io/fr/projects/tokenized-funds.html" hreflang="fr" rel="alternate"/><link href="https://ckatsambas.github.io/de/projects/tokenized-funds.html" hreflang="de" rel="alternate"/><link href="https://ckatsambas.github.io/projects/tokenized-funds.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="../index.html">ACCUEIL</a>
+<nav aria-label="Principal" class="nav">
+<a href="../index.html#work">Projets</a>
+<a href="../index.html#mind">Au-delà du travail</a>
+<a href="../index.html#contact">Contact</a>
+<div class="lang-menu"><button aria-expanded="false" aria-haspopup="true" aria-label="Langue" class="lang-btn" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>FR</span></button><ul class="lang-list" hidden=""><li><a href="../../projects/tokenized-funds.html" hreflang="en" lang="en">English<small>EN</small></a></li><li><a aria-current="true" href="../../fr/projects/tokenized-funds.html" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="../../de/projects/tokenized-funds.html" hreflang="de" lang="de">Deutsch<small>DE</small></a></li></ul></div>
+</nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<header class="case-head">
+<p class="crumb"><a href="../index.html#work">Projets</a> / P-04</p>
+<h1>T-Assets : fonds tokenisés dans l’UE</h1>
+<p class="lede">Comment une société de gestion luxembourgeoise de taille moyenne devrait-elle lancer son premier fonds tokenisé, et quand ? Une base de données sourcée de tous les fonds tokenisés et obligations numériques de l’UE, un pipeline SQL et une stratégie de lancement avec un choix de voies noté et une feuille de route.</p>
+</header>
+<div class="case-body">
+<article class="case-main">
+<section class="access">
+<h2>Ouvrir le projet</h2>
+<p>Le site est en ligne et tout le projet est open source : la base de données, le pipeline, le SQL et les rapports.</p>
+<ul class="file-list"><li><a class="file-link" href="https://ckatsambas.github.io/T-Assets/" rel="noopener" target="_blank">Site en ligne</a><span>Graphiques, notation avec curseurs de pondération, base de données consultable</span></li>
+<li><a class="file-link" href="https://ckatsambas.github.io/T-Assets/memo.html" rel="noopener" target="_blank">Note stratégique</a><span>Recommandation, client, options, feuille de route, risques</span></li>
+<li><a class="file-link" href="https://github.com/ckatsambas/T-Assets" rel="noopener" target="_blank">Code et données sur GitHub</a><span>Pipeline Python, 13 requêtes SQL, tests</span></li></ul>
+</section>
+<figure>
+<img alt="Vue d’ouverture du site T-Assets : la question, la réponse et la taille de la base de données" height="900" loading="lazy" src="../../assets/img/ta-hero.jpg" width="1440"/>
+<figcaption>La question et la réponse, sur un seul écran.</figcaption>
+</figure>
+<section>
+<h2>La question</h2>
+<p>Le Luxembourg a confirmé en octobre 2026 que les fonds peuvent émettre des parts directement sur une blockchain, et de grands gérants comme BlackRock et Aviva ont commencé à ajouter des classes de parts tokenisées. Le client est une société de gestion luxembourgeoise fictive avec 12 Md€ d’actifs sous gestion et aucun produit tokenisé : assez grande pour financer un projet d’innovation, trop petite pour construire sa propre plateforme. Quelle voie doit-elle choisir, et quand ?</p>
+</section>
+<section>
+<h2>Méthode</h2>
+<ul>
+<li><b>Base de données.</b> 39 émissions dans l’UE, 16 fonds tokenisés et 23 obligations numériques. Chaque ligne a un lien source et un indicateur de vérification ; les champs inconnus restent vides au lieu d’être devinés.</li>
+<li><b>Pipeline.</b> Extraction, validation et chargement dans une base SQLite normalisée de 8 tables et 3 vues, avec la seule bibliothèque standard de Python.</li>
+<li><b>Analyse.</b> 13 requêtes SQL avec CTE, fonctions de fenêtrage et agrégation conditionnelle : marché par domicile, lancements par année, structures de fonds, concurrents, espaces vacants, distribution, émetteurs obligataires et règlement.</li>
+<li><b>Stratégie.</b> Quatre voies d’entrée notées sur six critères, une feuille de route en quatre phases avec points de décision go/no-go, et une synthèse réglementaire d’une page.</li>
+<li><b>Site web.</b> Graphiques interactifs, curseurs de pondération qui reclassent les voies et base de données consultable, accessibles à tous sans compte. 13 tests s’exécutent dans GitHub Actions à chaque push.</li>
+</ul>
+</section>
+<section>
+<h2>Résultats (décembre 2026)</h2>
+<div class="metrics">
+<div class="metric"><b>47%</b><span>Des fonds tokenisés de l’UE sont au Luxembourg (7 sur 15)</span></div>
+<div class="metric"><b>7</b><span>Lancements de fonds en 2026, contre 3 en 2025</span></div>
+<div class="metric"><b>16/16</b><span>Fonds tokenisés sont des produits monétaires : pas encore de fonds obligataires ni actions</span></div>
+<div class="metric"><b>4,5 Md€</b><span>D’obligations numériques, dont 64 % émis en 2026</span></div>
+</div>
+</section>
+<figure>
+<img alt="Section marché : lancements par année et domiciliation des fonds tokenisés" height="900" loading="lazy" src="../../assets/img/ta-market.jpg" width="1440"/>
+<figcaption>Le marché : petit, en croissance et ancré au Luxembourg.</figcaption>
+</figure>
+<figure>
+<img alt="Grille des espaces vacants : types de produits face aux segments d’investisseurs" height="900" loading="lazy" src="../../assets/img/ta-whitespace.jpg" width="1440"/>
+<figcaption>L’espace vacant : chaque fonds tokenisé de l’UE est un produit monétaire.</figcaption>
+</figure>
+<figure>
+<img alt="Graphique de toutes les obligations numériques de la base par date et par taille" height="900" loading="lazy" src="../../assets/img/ta-bonds.jpg" width="1440"/>
+<figcaption>Obligations numériques : les infrastructures de règlement ont atteint une taille de référence en 2026.</figcaption>
+</figure>
+<section>
+<h2>Recommandation</h2>
+<p>Ajouter une classe de parts tokenisée au fonds monétaire en euros existant, opérée via un agent de contrôle luxembourgeois afin que l’administrateur et le dépositaire actuels restent en place. Commencer par les investisseurs professionnels, décider au 1er trimestre 2027 et lancer au 3e trimestre 2027. Garder une classe tokenisée de fonds obligataire comme phase 3, une fois la réforme européenne du régime pilote DLT adoptée. La classe de parts obtient 4,40 sur 5, contre 3,25 pour une marque blanche avec un partenaire, 2,60 pour un produit sur un espace vacant et 2,50 pour un nouveau fonds natif.</p>
+</section>
+<figure>
+<img alt="Section de notation avec un budget de pondération pour six critères et le classement de quatre voies" height="900" loading="lazy" src="../../assets/img/ta-options.jpg" width="1440"/>
+<figcaption>Options d’entrée : choisissez vos propres pondérations et le classement se met à jour.</figcaption>
+</figure>
+<figure>
+<img alt="Feuille de route en quatre phases de 2027 à 2029 avec points de décision go/no-go" height="900" loading="lazy" src="../../assets/img/ta-roadmap.jpg" width="1440"/>
+<figcaption>Feuille de route : commencer à moindre coût, apprendre, puis se différencier.</figcaption>
+</figure>
+<section>
+<p class="eyebrow">Projet étudiant indépendant. La société cliente est fictive. Rien ici ne constitue un conseil en investissement ou juridique.</p>
+</section>
+</article>
+<aside aria-label="Fiche du projet" class="spec"><dl><div><dt>Statut</dt><dd><span class="chip ok">Terminé</span></dd></div>
+<div><dt>Données au</dt><dd>Décembre 2026</dd></div>
+<div><dt>Périmètre</dt><dd>39 émissions dans l’UE : 16 fonds tokenisés, 23 obligations numériques</dd></div>
+<div><dt>Technologies</dt><dd>Python, SQLite / SQL, site HTML, GitHub Actions</dd></div>
+<div><dt>Livrable</dt><dd>Base de données, 13 requêtes, note stratégique, synthèse réglementaire, site web</dd></div>
+<div><dt>Accès</dt><dd><span class="chip open">Open source</span></dd></div>
+<div><dt>Liens</dt><dd><a href="https://ckatsambas.github.io/T-Assets/" rel="noopener" target="_blank">Site web</a> · <a href="https://github.com/ckatsambas/T-Assets" rel="noopener" target="_blank">GitHub</a></dd></div></dl></aside>
+</div>
+<nav aria-label="Autres projets" class="next-prev"><a href="growth-radar.html">← GrowthRadar</a><a href="pe-lbo.html">Projet Vesta →</a></nav>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<p>© 2026 Christos Katsampas. Tous droits réservés. Les textes, graphiques, captures d’écran et modèles de ce site ne peuvent être copiés, republiés ou utilisés commercialement sans autorisation écrite.</p>
+<p><a href="../../LICENSE.txt">Licence</a> · <a href="../index.html">Tous les projets</a></p>
+</div>
+</footer>
+<script defer="" src="../../assets/lang.js"></script>
+</body>
+</html>
