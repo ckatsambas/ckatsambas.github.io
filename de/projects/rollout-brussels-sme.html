@@ -44,13 +44,13 @@
 <article class="case-main">
 <section class="access">
 <h2>Projekt öffnen</h2>
-<p>Das Projektportal führt durch die gesamte Einführung, mit den Datensätzen, Testergebnissen und Odoo-Bildschirmen aus dem Testlauf. Das Repository enthält die Konfigurationsskripte, die Migrationspipeline, das eigene Modul und die Tests.</p>
-<ul class="file-list"><li><a class="file-link" href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Projektportal</a><span>Kontext, Fit-Gap, der durchgängige Auftrag, Migration, Modul, Tests, Go-live, Dokumente (auf Englisch)</span></li>
+<p>Die Projektwebsite führt durch die gesamte Einführung, mit den Datensätzen, Testergebnissen und Odoo-Bildschirmen aus dem Testlauf. Das Repository enthält die Konfigurationsskripte, die Migrationspipeline, das eigene Modul und die Tests.</p>
+<ul class="file-list"><li><a class="file-link" href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Projektwebsite</a><span>Transaktion, Vorgehen, Migration, Tests und Dokumente (auf Englisch)</span></li>
 <li><a class="file-link" href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">Code und Dokumente auf GitHub</a><span>Konfiguration als Code, Migrationspipeline, eigenes Modul, 53 + 6 Tests</span></li></ul>
 </section>
 <figure>
-<img alt="Startansicht des Projektportals: der Fall, der Kunde, der Umfang und die wichtigsten Ergebnisse" height="860" loading="lazy" src="../../assets/img/gl-hero.jpg" width="1440"/>
-<figcaption>Das Projektportal: der Fall und seine Ergebnisse auf einem Bildschirm.</figcaption>
+<img alt="Startansicht der Projektwebsite: von Excel zu Odoo 19, mit dem Projekt auf einen Blick" height="900" loading="lazy" src="../../assets/img/gl-hero.jpg" width="1440"/>
+<figcaption>Die Projektwebsite: der Fall und seine Ergebnisse auf einen Blick.</figcaption>
 </figure>
 <section>
 <h2>Der Fall</h2>
@@ -66,6 +66,10 @@
 <li><b>Tests und Go-live.</b> Ein Abnahmetest-Skript durchläuft den Geschäftsprozess vom Angebot bis zur Peppol-Rechnung und Zahlung, dazu Negativtests. Ein Umstellungsplan mit Go/No-Go-Kriterien und vier Wochen Hypercare.</li>
 </ul>
 </section>
+<figure>
+<img alt="Seite Vorgehen: Anforderungen eingeordnet als Standard, Konfiguration, Eigenentwicklung oder Enterprise" height="900" loading="lazy" src="../../assets/img/gl-approach.jpg" width="1440"/>
+<figcaption>Standard zuerst: Jede Anforderung wurde gegenüber Odoo 19 eingeordnet, bevor etwas gebaut wurde.</figcaption>
+</figure>
 <section>
 <h2>Ergebnisse (Odoo 19.0 Community)</h2>
 <div class="metrics">
@@ -75,22 +79,22 @@
 <div class="metric"><b>83.2%</b><span>Gemessene Röstausbeute bei erwarteten 84 %</span></div>
 </div>
 <ul>
-<li><b>Standard zuerst.</b> Von den Anforderungen brauchten nur zwei eine Eigenentwicklung. Der Röstverlust bleibt Odoo-Standard statt eines künstlichen Nebenprodukts, weil das die Bestandsbewertung verfälschen würde.</li>
+<li><b>Standard zuerst.</b> Nur zwei Anpassungen waren gerechtfertigt: das Röstchargen-Modul und die Migrationspipeline. Der Röstverlust bleibt Odoo-Standard statt eines künstlichen Nebenprodukts, weil das die Bestandsbewertung verfälschen würde.</li>
 <li><b>Abgestimmt, nicht nur importiert.</b> Die Differenz bei den Forderungen wird auf den Cent genau durch die von den Regeln abgelehnten Zeilen erklärt, jeweils mit einem Korrekturvorschlag für den Kunden.</li>
 <li><b>Ehrlich bei den Editionen.</b> Peppol wird im Demo-Modus getestet und als simuliert ausgewiesen; CODA-Bankimport und Umsatzsteuererklärung gibt es nur in Enterprise, und sie sind entsprechend gekennzeichnet.</li>
 </ul>
 </section>
 <figure>
-<img alt="Der durchgängige Auftrag in zehn Schritten mit dem Röstchargen-Datensatz aus Odoo" height="900" loading="lazy" src="../../assets/img/gl-txn.jpg" width="1440"/>
+<img alt="Seite Transaktion: Schritt 1, ein B2B-Angebot mit Testergebnis und Odoo-Bildschirm" height="900" loading="lazy" src="../../assets/img/gl-txn.jpg" width="1440"/>
 <figcaption>Ein Auftrag von Anfang bis Ende: zehn Schritte vom Angebot bis zur Rückverfolgbarkeit, jeder mit seinem Odoo-Datensatz.</figcaption>
 </figure>
 <figure>
-<img alt="Migrationspipeline in sechs Stufen, Importmengen je Objekt und eine Fehlererkennung von 30 von 30" height="900" loading="lazy" src="../../assets/img/gl-mig.jpg" width="1440"/>
+<img alt="Seite Migration: 30 von 30 Fehlern erkannt und die sechs Stufen der Pipeline" height="900" loading="lazy" src="../../assets/img/gl-mig.jpg" width="1440"/>
 <figcaption>Datenmigration: sechs unordentliche Tabellen hinein, eine abgestimmte Datenbank heraus.</figcaption>
 </figure>
 <figure>
-<img alt="Eigenes Röstchargen-Modul: was es erfasst, welche Regel es durchsetzt und seine Kostenformel" height="900" loading="lazy" src="../../assets/img/gl-roast.jpg" width="1440"/>
-<figcaption>Das eigene Modul: Rückverfolgbarkeit der Röstchargen mit Ausbeute, Verlust und Kostenwirkung.</figcaption>
+<img alt="Seite Tests: 17 bestanden, 0 fehlgeschlagen, 2 warten auf Enterprise, 53 Regeltests und 6 von 6 Modultests" height="900" loading="lazy" src="../../assets/img/gl-test.jpg" width="1440"/>
+<figcaption>Tests: Jedes Ergebnis stammt aus dem Testlauf, nicht von Hand.</figcaption>
 </figure>
 <figure>
 <img alt="Odoo-Kundenrechnung INV/2026/00041 mit 6 % belgischer MwSt., als bezahlt markiert, mit ihrem PDF" height="900" loading="lazy" src="../../assets/img/gl-invoice.jpg" width="1440"/>
@@ -120,7 +124,7 @@
 <div><dt>Technik</dt><dd>Odoo, Python (pandas, XML-RPC), Docker, PostgreSQL, pytest</dd></div>
 <div><dt>Ergebnis</dt><dd>Anforderungsdokument, Fit-Gap, Fachkonzept, Test- und Abnahmebericht, Go-live-Plan, Benutzerhandbuch, Migration, eigenes Modul</dd></div>
 <div><dt>Zugang</dt><dd><span class="chip open">Open Source</span></dd></div>
-<div><dt>Links</dt><dd><a href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Portal</a> · <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">GitHub</a></dd></div></dl></aside>
+<div><dt>Links</dt><dd><a href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Website</a> · <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">GitHub</a></dd></div></dl></aside>
 </div>
 <nav aria-label="Weitere Projekte" class="next-prev"><a href="pe-lbo.html">← Projekt Vesta</a><a href="thesis-shipping.html">Decarbonisation Navigator →</a></nav>
 </div>

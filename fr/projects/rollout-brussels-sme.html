@@ -44,13 +44,13 @@
 <article class="case-main">
 <section class="access">
 <h2>Ouvrir le projet</h2>
-<p>Le portail du projet parcourt toute l’implémentation, avec les enregistrements, les résultats de tests et les écrans Odoo issus de l’exécution des tests. Le dépôt contient les scripts de configuration, le pipeline de migration, le module sur mesure et les tests.</p>
-<ul class="file-list"><li><a class="file-link" href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Portail du projet</a><span>Contexte, fit-gap, la commande de bout en bout, migration, module, tests, mise en production, documents (en anglais)</span></li>
+<p>Le site du projet parcourt toute l’implémentation, avec les enregistrements, les résultats de tests et les écrans Odoo issus de l’exécution des tests. Le dépôt contient les scripts de configuration, le pipeline de migration, le module sur mesure et les tests.</p>
+<ul class="file-list"><li><a class="file-link" href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Site du projet</a><span>La transaction, la démarche, la migration, les tests et les documents (en anglais)</span></li>
 <li><a class="file-link" href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">Code et documents sur GitHub</a><span>Configuration sous forme de code, pipeline de migration, module sur mesure, 53 + 6 tests</span></li></ul>
 </section>
 <figure>
-<img alt="Vue d’ouverture du portail du projet : le cas, le client, le périmètre et les résultats clés" height="860" loading="lazy" src="../../assets/img/gl-hero.jpg" width="1440"/>
-<figcaption>Le portail du projet : le cas et ses résultats sur un seul écran.</figcaption>
+<img alt="Vue d’ouverture du site du projet : d’Excel à Odoo 19, avec le projet en un coup d’œil" height="900" loading="lazy" src="../../assets/img/gl-hero.jpg" width="1440"/>
+<figcaption>Le site du projet : le cas et ses résultats en un coup d’œil.</figcaption>
 </figure>
 <section>
 <h2>Le cas</h2>
@@ -66,6 +66,10 @@
 <li><b>Tests et mise en production.</b> Un script de tests d’acceptation exécute le processus métier du devis à la facture Peppol et au paiement, plus des tests négatifs. Un plan de bascule avec critères go/no-go et quatre semaines d’hypercare.</li>
 </ul>
 </section>
+<figure>
+<img alt="Page de la démarche : exigences classées en standard, configuration, sur mesure ou Enterprise" height="900" loading="lazy" src="../../assets/img/gl-approach.jpg" width="1440"/>
+<figcaption>Le standard d’abord : chaque exigence classée par rapport à Odoo 19 avant toute construction.</figcaption>
+</figure>
 <section>
 <h2>Résultats (Odoo 19.0 Community)</h2>
 <div class="metrics">
@@ -75,22 +79,22 @@
 <div class="metric"><b>83.2%</b><span>Rendement de torréfaction mesuré, pour 84 % attendus</span></div>
 </div>
 <ul>
-<li><b>Le standard d’abord.</b> Parmi les exigences, seules deux ont demandé du développement sur mesure. La perte à la torréfaction reste en standard Odoo plutôt qu’en faux sous-produit, qui fausserait la valorisation du stock.</li>
+<li><b>Le standard d’abord.</b> Seules deux personnalisations étaient justifiées : le module de lots de torréfaction et le pipeline de migration. La perte à la torréfaction reste en standard Odoo plutôt qu’en faux sous-produit, qui fausserait la valorisation du stock.</li>
 <li><b>Rapproché, pas seulement importé.</b> L’écart sur les créances est expliqué au centime près par les lignes rejetées par les règles, chacune avec une correction suggérée au client.</li>
 <li><b>Honnête sur les éditions.</b> Peppol est testé en mode démo et signalé comme simulé ; l’import bancaire CODA et la déclaration de TVA sont réservés à Enterprise et indiqués comme tels.</li>
 </ul>
 </section>
 <figure>
-<img alt="La commande de bout en bout en dix étapes, avec l’enregistrement du lot de torréfaction dans Odoo" height="900" loading="lazy" src="../../assets/img/gl-txn.jpg" width="1440"/>
+<img alt="Page de la transaction : étape 1, un devis B2B avec son résultat de test et l’écran Odoo" height="900" loading="lazy" src="../../assets/img/gl-txn.jpg" width="1440"/>
 <figcaption>Une commande de bout en bout : dix étapes du devis à la traçabilité, chacune avec son enregistrement Odoo.</figcaption>
 </figure>
 <figure>
-<img alt="Pipeline de migration en six étapes, volumes importés par entité et taux de détection des défauts de 30 sur 30" height="900" loading="lazy" src="../../assets/img/gl-mig.jpg" width="1440"/>
+<img alt="Page de la migration : 30 défauts détectés sur 30 et les six étapes du pipeline" height="900" loading="lazy" src="../../assets/img/gl-mig.jpg" width="1440"/>
 <figcaption>Migration de données : six tableurs désordonnés en entrée, une base rapprochée en sortie.</figcaption>
 </figure>
 <figure>
-<img alt="Module sur mesure de lot de torréfaction : ce qu’il enregistre, la règle qu’il impose et sa formule de coût" height="900" loading="lazy" src="../../assets/img/gl-roast.jpg" width="1440"/>
-<figcaption>Le module sur mesure : traçabilité des lots de torréfaction avec rendement, perte et impact sur le coût.</figcaption>
+<img alt="Page des tests : 17 réussis, 0 échec, 2 en attente d’Enterprise, 53 tests de règles et 6 tests de module sur 6" height="900" loading="lazy" src="../../assets/img/gl-test.jpg" width="1440"/>
+<figcaption>Tests : chaque résultat est écrit par l’exécution des tests, pas à la main.</figcaption>
 </figure>
 <figure>
 <img alt="Facture client Odoo INV/2026/00041 avec 6 % de TVA belge, marquée payée, et son PDF" height="900" loading="lazy" src="../../assets/img/gl-invoice.jpg" width="1440"/>
@@ -120,7 +124,7 @@
 <div><dt>Technologies</dt><dd>Odoo, Python (pandas, XML-RPC), Docker, PostgreSQL, pytest</dd></div>
 <div><dt>Livrable</dt><dd>Cahier des exigences, fit-gap, conception fonctionnelle, rapport de tests et de recette, plan de mise en production, guide utilisateur, migration, module sur mesure</dd></div>
 <div><dt>Accès</dt><dd><span class="chip open">Open source</span></dd></div>
-<div><dt>Liens</dt><dd><a href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Portail</a> · <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">GitHub</a></dd></div></dl></aside>
+<div><dt>Liens</dt><dd><a href="../../portals/rollout-brussels-sme/index.html" rel="noopener" target="_blank">Site</a> · <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">GitHub</a></dd></div></dl></aside>
 </div>
 <nav aria-label="Autres projets" class="next-prev"><a href="pe-lbo.html">← Projet Vesta</a><a href="thesis-shipping.html">Decarbonisation Navigator →</a></nav>
 </div>

@@ -24,6 +24,7 @@
 
 
 
+
 <link rel="alternate" hreflang="en" href="https://ckatsambas.github.io/projects/rollout-brussels-sme.html"><link rel="alternate" hreflang="fr" href="https://ckatsambas.github.io/fr/projects/rollout-brussels-sme.html"><link rel="alternate" hreflang="de" href="https://ckatsambas.github.io/de/projects/rollout-brussels-sme.html"><link rel="alternate" hreflang="x-default" href="https://ckatsambas.github.io/projects/rollout-brussels-sme.html">
 </head>
 <body>
@@ -35,6 +36,7 @@
       <a href="../index.html#mind">Beyond work</a>
       <a href="../index.html#contact">Contact</a>
       <div class="lang-menu"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span></button><ul class="lang-list" hidden><li><a href="../projects/rollout-brussels-sme.html" hreflang="en" lang="en" aria-current="true">English<small>EN</small></a></li><li><a href="../fr/projects/rollout-brussels-sme.html" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="../de/projects/rollout-brussels-sme.html" hreflang="de" lang="de">Deutsch<small>DE</small></a></li></ul></div>
+      
       
       
       
@@ -57,13 +59,13 @@
 
 <section class="access">
   <h2>Open the project</h2>
-  <p>The project portal walks through the whole implementation, with the records, test results and Odoo screens from the test run. The repository holds the configuration scripts, the migration pipeline, the custom module and the tests.</p>
-  <ul class="file-list"><li><a class="file-link" href="../portals/rollout-brussels-sme/index.html" target="_blank" rel="noopener">Project portal</a><span>Context, fit-gap, the end-to-end order, migration, module, tests, go-live, documents</span></li>
+  <p>The project site walks through the whole implementation, with the records, test results and Odoo screens from the test run. The repository holds the configuration scripts, the migration pipeline, the custom module and the tests.</p>
+  <ul class="file-list"><li><a class="file-link" href="../portals/rollout-brussels-sme/index.html" target="_blank" rel="noopener">Project site</a><span>The transaction, approach, migration, testing and documents</span></li>
 <li><a class="file-link" href="https://github.com/ckatsambas/Rollout-Brussels-SME" target="_blank" rel="noopener">Code and documents on GitHub</a><span>Configuration as code, migration pipeline, custom module, 53 + 6 tests</span></li></ul>
 </section>
   <figure>
-    <img src="../assets/img/gl-hero.jpg" alt="Project portal opening view: the case, the client, the scope and the key results" width="1440" height="860" loading="lazy">
-    <figcaption>The project portal: the case and its results on one screen.</figcaption>
+    <img src="../assets/img/gl-hero.jpg" alt="Project site opening view: from Excel to Odoo 19, with the project at a glance" width="1440" height="900" loading="lazy">
+    <figcaption>The project site: the case and its results at a glance.</figcaption>
   </figure>
 <section>
   <h2>The case</h2>
@@ -79,6 +81,10 @@
     <li><b>Tests and go-live.</b> An acceptance-test script runs the business flow from quote to Peppol invoice and payment, plus negative tests. A cut-over plan with go/no-go criteria and four weeks of hypercare.</li>
   </ul>
 </section>
+  <figure>
+    <img src="../assets/img/gl-approach.jpg" alt="Approach page: requirements classified as standard, configuration, custom or Enterprise" width="1440" height="900" loading="lazy">
+    <figcaption>Standard first: every requirement classified against Odoo 19 before anything was built.</figcaption>
+  </figure>
 <section>
   <h2>Results (Odoo 19.0 Community)</h2>
   <div class="metrics">
@@ -88,22 +94,22 @@
     <div class="metric"><b>83.2%</b><span>Roast yield measured against 84% expected</span></div>
   </div>
   <ul>
-    <li><b>Standard first.</b> Of the requirements, only two needed custom work. Roasting loss stays standard Odoo rather than a fake by-product, because that would distort stock valuation.</li>
+    <li><b>Standard first.</b> Only two customisations were justified: the roast batch module and the migration pipeline. Roasting loss stays standard Odoo rather than a fake by-product, because that would distort stock valuation.</li>
     <li><b>Reconciled, not just imported.</b> The receivables gap is explained to the cent by the rows the rules rejected, each with a suggested fix for the client.</li>
     <li><b>Honest about editions.</b> Peppol is tested in demo mode and reported as simulated; CODA bank import and the VAT return are Enterprise-only and labelled as such.</li>
   </ul>
 </section>
   <figure>
-    <img src="../assets/img/gl-txn.jpg" alt="The end-to-end order in ten steps, with the roast batch record from Odoo" width="1440" height="900" loading="lazy">
+    <img src="../assets/img/gl-txn.jpg" alt="Transaction page: step 1, a B2B quotation with its test result and the Odoo screen" width="1440" height="900" loading="lazy">
     <figcaption>One order, end to end: ten steps from quote to traceability, each with its Odoo record.</figcaption>
   </figure>
   <figure>
-    <img src="../assets/img/gl-mig.jpg" alt="Migration pipeline in six stages, import counts by entity and the 30 of 30 defect catch rate" width="1440" height="900" loading="lazy">
+    <img src="../assets/img/gl-mig.jpg" alt="Migration page: 30 of 30 defects caught and the six pipeline stages" width="1440" height="900" loading="lazy">
     <figcaption>Data migration: six messy spreadsheets in, a reconciled database out.</figcaption>
   </figure>
   <figure>
-    <img src="../assets/img/gl-roast.jpg" alt="Custom roast batch module: what it records, the rule it enforces and its cost formula" width="1440" height="900" loading="lazy">
-    <figcaption>The custom module: roast batch traceability with yield, loss and cost impact.</figcaption>
+    <img src="../assets/img/gl-test.jpg" alt="Testing page: 17 passed, 0 failed, 2 pending Enterprise, 53 rule tests and 6 of 6 module tests" width="1440" height="900" loading="lazy">
+    <figcaption>Testing: every result written by the test run, not by hand.</figcaption>
   </figure>
   <figure>
     <img src="../assets/img/gl-invoice.jpg" alt="Odoo customer invoice INV/2026/00041 with 6% Belgian VAT, marked paid, and its PDF" width="1440" height="900" loading="lazy">
@@ -133,7 +139,7 @@
 <div><dt>Stack</dt><dd>Odoo, Python (pandas, XML-RPC), Docker, PostgreSQL, pytest</dd></div>
 <div><dt>Deliverable</dt><dd>BRD, fit-gap, FDD, test and UAT report, go-live plan, user guide, migration, custom module</dd></div>
 <div><dt>Access</dt><dd><span class="chip open">Open source</span></dd></div>
-<div><dt>Links</dt><dd><a href="../portals/rollout-brussels-sme/index.html" target="_blank" rel="noopener">Portal</a> &middot; <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" target="_blank" rel="noopener">GitHub</a></dd></div></dl></aside>
+<div><dt>Links</dt><dd><a href="../portals/rollout-brussels-sme/index.html" target="_blank" rel="noopener">Site</a> &middot; <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" target="_blank" rel="noopener">GitHub</a></dd></div></dl></aside>
   </div>
   <nav class="next-prev" aria-label="More projects"><a href="pe-lbo.html">&larr; Project Vesta</a><a href="thesis-shipping.html">Decarbonisation Navigator &rarr;</a></nav>
 </div>
