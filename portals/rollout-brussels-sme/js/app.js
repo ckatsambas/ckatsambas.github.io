@@ -1,4 +1,4 @@
-/* Go-Live Brussels — case study. One page, nine sections, every figure from window.GL (js/data.js). */
+/* Rollout-Brussels-SME — case study. One page, nine sections, every figure from window.GL (js/data.js). */
 (function () {
   'use strict';
   const D = window.GL, K = D.kpis, F = D.flow, B = F.batch;
@@ -147,7 +147,7 @@
       <div class="box doc"><span class="code">CODE</span><h3>Repository</h3><p>Configuration scripts, migration pipeline, custom module and the acceptance-test runner.</p><div class="links"><span class="small">Link added at publication</span></div></div></div>
     <h3 style="margin:var(--s6) 0 var(--s3)">Screens from the test run</h3>
     <div class="gallery">${[['T-001_sales_order', 'Sales order'], ['T-003_manufacturing_order', 'Manufacturing order'], ['T-003_purchase_order', 'Purchase order'], ['T-004_receipt_with_lot', 'Receipt with lot'], ['T-006_customer_invoice', 'Customer invoice'], ['T-011_delivery_lots', 'Delivery with lot'], ['CFG_reordering_rules', 'Reordering rules'], ['CFG_customer_peppol', 'Customer with Peppol']].map(s => shot(s[0] + '.png', s[1])).join('')}</div>
-    <footer><span>Christos Katsampas · Go-Live Brussels · ${esc(D.project.odoo)}</span><span>Client, people and amounts are fictional. Test results come from real runs.</span></footer>`]);
+    <footer><span>Christos Katsampas · Rollout-Brussels-SME · ${esc(D.project.odoo)}</span><span>Client, people and amounts are fictional. Test results come from real runs.</span></footer>`]);
 
   /* ------------------------------------------------------------- render */
   $('#app').innerHTML = S.map(s => `<section class="sec" id="${s[0]}"${s[0] === 'top' ? ' style="padding-top:0"' : ''}>${s[2]()}</section>`).join('');
