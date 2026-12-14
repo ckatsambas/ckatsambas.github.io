@@ -47,7 +47,7 @@ def fix_en(page):
     s = s.replace("</body>", f'<script src="{js}" defer></script>\n</body>', 1)
     open(p, "w", encoding="utf-8").write(s)
 
-def is_page(v): return v.split("#")[0].split("?")[0].endswith(".html") or v.startswith("#")
+def is_page(v): return "portals/" not in v and (v.split("#")[0].split("?")[0].endswith(".html") or v.startswith("#"))
 def is_rel(v): return not re.match(r"^(https?:|mailto:|tel:|data:|/|#|javascript:)", v)
 
 def build(lang, page, tr, missing):

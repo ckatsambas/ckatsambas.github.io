@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Go-Live Brussels : implémentation d’Odoo 19</title>
+<meta content="Implémentation complète d’Odoo 19 pour une PME belge : exigences, fit-gap, localisation belge avec Peppol, une migration de données rapprochée, un module sur mesure, des tests et un plan de mise en production." name="description"/>
+<meta content="Christos Katsampas" name="author"/>
+<meta content="index, follow, noai, noimageai" name="robots"/>
+<meta content="Go-Live Brussels" property="og:title"/>
+<meta content="Implémentation complète d’Odoo 19 pour une PME belge : exigences, fit-gap, localisation belge avec Peppol, une migration de données rapprochée, un module sur mesure, des tests et un plan de mise en production." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="Christos Katsampas – Portfolio" property="og:site_name"/>
+<meta content="https://ckatsambas.github.io/assets/img/og-card.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Christos Katsampas – Portfolio de projets personnels" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/style.css?v=275e52f7e2" rel="stylesheet"/>
+<link href="https://ckatsambas.github.io/projects/go-live-brussels.html" hreflang="en" rel="alternate"/><link href="https://ckatsambas.github.io/fr/projects/go-live-brussels.html" hreflang="fr" rel="alternate"/><link href="https://ckatsambas.github.io/de/projects/go-live-brussels.html" hreflang="de" rel="alternate"/><link href="https://ckatsambas.github.io/projects/go-live-brussels.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="../index.html">ACCUEIL</a>
+<nav aria-label="Principal" class="nav">
+<a href="../index.html#work">Projets</a>
+<a href="../index.html#mind">Au-delà du travail</a>
+<a href="../index.html#contact">Contact</a>
+<div class="lang-menu"><button aria-expanded="false" aria-haspopup="true" aria-label="Langue" class="lang-btn" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>FR</span></button><ul class="lang-list" hidden=""><li><a href="../../projects/go-live-brussels.html" hreflang="en" lang="en">English<small>EN</small></a></li><li><a aria-current="true" href="../../fr/projects/go-live-brussels.html" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="../../de/projects/go-live-brussels.html" hreflang="de" lang="de">Deutsch<small>DE</small></a></li></ul></div>
+</nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<header class="case-head">
+<p class="crumb"><a href="../index.html#work">Projets</a> / P-06</p>
+<h1>Go-Live Brussels : implémentation d’Odoo 19</h1>
+<p class="lede">Faire passer un torréfacteur bruxellois d’Excel, de factures PDF et d’un ancien logiciel comptable à Odoo 19, de bout en bout : exigences, fit-gap, localisation belge avec facturation électronique Peppol, une migration de données rapprochée, un petit module sur mesure, des tests et un plan de mise en production. Chaque résultat provient d’une vraie base Odoo.</p>
+</header>
+<div class="case-body">
+<article class="case-main">
+<section class="access">
+<h2>Ouvrir le projet</h2>
+<p>Le portail du projet parcourt toute l’implémentation, avec les enregistrements, les résultats de tests et les écrans Odoo issus de l’exécution des tests. Le dépôt contient les scripts de configuration, le pipeline de migration, le module sur mesure et les tests.</p>
+<ul class="file-list"><li><a class="file-link" href="../../portals/go-live-brussels/index.html" rel="noopener" target="_blank">Portail du projet</a><span>Contexte, fit-gap, la commande de bout en bout, migration, module, tests, mise en production, documents (en anglais)</span></li>
+<li><a class="file-link" href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">Code et documents sur GitHub</a><span>Configuration sous forme de code, pipeline de migration, module sur mesure, 53 + 6 tests</span></li></ul>
+</section>
+<figure>
+<img alt="Vue d’ouverture du portail du projet : le cas, le client, le périmètre et les résultats clés" height="860" loading="lazy" src="../../assets/img/gl-hero.jpg" width="1440"/>
+<figcaption>Le portail du projet : le cas et ses résultats sur un seul écran.</figcaption>
+</figure>
+<section>
+<h2>Le cas</h2>
+<p>Le client, Torréfaction Bruxelloise SRL, est un torréfacteur et grossiste B2B fictif de 25 personnes à Bruxelles. Il achète du café vert, le torréfie et le conditionne, et vend surtout aux cafés, restaurants et bureaux. Les factures partaient en PDF par e-mail, le stock vivait dans Excel, rien ne reliait un lot de café vert à une torréfaction et à une livraison, et la perte à la torréfaction n’était jamais mesurée. Depuis le 1er janvier 2026, les factures entre entreprises belges assujetties à la TVA doivent être des factures électroniques structurées, ce qui a mis tout le reste en lumière. J’ai joué le rôle de consultant fonctionnel et d’analyste métier, sur cinq semaines à temps partiel en décembre 2026.</p>
+</section>
+<section>
+<h2>Méthode</h2>
+<ul>
+<li><b>Exigences et fit-gap.</b> Un cahier des exigences métier en français, puis chaque exigence classée par rapport à Odoo 19 lui-même, en lisant le code source et en testant dans la base : standard, configuration, sur mesure ou uniquement Enterprise.</li>
+<li><b>Configuration sous forme de code.</b> Ventes, achats, stock, fabrication et comptabilité belge paramétrés par script (41 réglages), qui rédige aussi le journal de configuration.</li>
+<li><b>Migration de données.</b> Six fichiers Excel hérités et désordonnés, avec 30 défauts introduits volontairement. Un pipeline Python les extrait, nettoie, valide, mappe et importe avec un essai à blanc, puis rapproche le stock, les créances et la balance.</li>
+<li><b>Un module sur mesure.</b> <code>roast_batch</code> enregistre pour chaque torréfaction le lot de café vert, le rendement, la perte et l’impact sur le coût, et bloque un ordre de torréfaction qui ne cite aucun lot de café vert. Il s’installe sur Community.</li>
+<li><b>Tests et mise en production.</b> Un script de tests d’acceptation exécute le processus métier du devis à la facture Peppol et au paiement, plus des tests négatifs. Un plan de bascule avec critères go/no-go et quatre semaines d’hypercare.</li>
+</ul>
+</section>
+<section>
+<h2>Résultats (Odoo 19.0 Community)</h2>
+<div class="metrics">
+<div class="metric"><b>17 / 19</b><span>Tests d’acceptation réussis, 0 échec, 2 nécessitent Enterprise</span></div>
+<div class="metric"><b>30 / 30</b><span>Défauts de données introduits détectés, 0 fausse alerte</span></div>
+<div class="metric"><b>100%</b><span>Valeur du stock rapprochée ; relancer l’import crée 0 enregistrement</span></div>
+<div class="metric"><b>83.2%</b><span>Rendement de torréfaction mesuré, pour 84 % attendus</span></div>
+</div>
+<ul>
+<li><b>Le standard d’abord.</b> Parmi les exigences, seules deux ont demandé du développement sur mesure. La perte à la torréfaction reste en standard Odoo plutôt qu’en faux sous-produit, qui fausserait la valorisation du stock.</li>
+<li><b>Rapproché, pas seulement importé.</b> L’écart sur les créances est expliqué au centime près par les lignes rejetées par les règles, chacune avec une correction suggérée au client.</li>
+<li><b>Honnête sur les éditions.</b> Peppol est testé en mode démo et signalé comme simulé ; l’import bancaire CODA et la déclaration de TVA sont réservés à Enterprise et indiqués comme tels.</li>
+</ul>
+</section>
+<figure>
+<img alt="La commande de bout en bout en dix étapes, avec l’enregistrement du lot de torréfaction dans Odoo" height="900" loading="lazy" src="../../assets/img/gl-txn.jpg" width="1440"/>
+<figcaption>Une commande de bout en bout : dix étapes du devis à la traçabilité, chacune avec son enregistrement Odoo.</figcaption>
+</figure>
+<figure>
+<img alt="Pipeline de migration en six étapes, volumes importés par entité et taux de détection des défauts de 30 sur 30" height="900" loading="lazy" src="../../assets/img/gl-mig.jpg" width="1440"/>
+<figcaption>Migration de données : six tableurs désordonnés en entrée, une base rapprochée en sortie.</figcaption>
+</figure>
+<figure>
+<img alt="Module sur mesure de lot de torréfaction : ce qu’il enregistre, la règle qu’il impose et sa formule de coût" height="900" loading="lazy" src="../../assets/img/gl-roast.jpg" width="1440"/>
+<figcaption>Le module sur mesure : traçabilité des lots de torréfaction avec rendement, perte et impact sur le coût.</figcaption>
+</figure>
+<figure>
+<img alt="Facture client Odoo INV/2026/00041 avec 6 % de TVA belge, marquée payée, et son PDF" height="900" loading="lazy" src="../../assets/img/gl-invoice.jpg" width="1440"/>
+<figcaption>Une facture client issue de l’exécution des tests, avec 6 % de TVA belge sur le café, comptabilisée et payée.</figcaption>
+</figure>
+<section>
+<h2>Documents</h2>
+<p>Six courts documents client, générés à partir de l’exécution des tests. Deux sont en français, pour l’équipe du client ; les autres sont en anglais.</p>
+<ul>
+<li><a href="https://github.com/ckatsambas/Rollout-Brussels-SME/blob/main/docs/pdf/D1_BRD_fr.pdf" rel="noopener" target="_blank">D1 Exigences métier (FR)</a></li>
+<li><a href="https://github.com/ckatsambas/Rollout-Brussels-SME/blob/main/docs/pdf/D2_fit_gap.pdf" rel="noopener" target="_blank">D2 Analyse fit-gap (EN)</a></li>
+<li><a href="https://github.com/ckatsambas/Rollout-Brussels-SME/blob/main/docs/pdf/D3_FDD_and_config_log.pdf" rel="noopener" target="_blank">D3 Conception fonctionnelle et journal de configuration (EN)</a></li>
+<li><a href="https://github.com/ckatsambas/Rollout-Brussels-SME/blob/main/docs/pdf/D4_test_plan_and_UAT_report.pdf" rel="noopener" target="_blank">D4 Plan de tests et rapport de recette (EN)</a></li>
+<li><a href="https://github.com/ckatsambas/Rollout-Brussels-SME/blob/main/docs/pdf/D5_golive_support_plan.pdf" rel="noopener" target="_blank">D5 Plan de mise en production et de support (EN)</a></li>
+<li><a href="https://github.com/ckatsambas/Rollout-Brussels-SME/blob/main/docs/pdf/D6_guide_utilisateur_fr.pdf" rel="noopener" target="_blank">D6 Guide utilisateur (FR)</a></li>
+</ul>
+</section>
+<section>
+<p class="eyebrow">Projet étudiant indépendant. Le client, les personnes, les numéros de TVA et les montants sont fictifs. Sans lien avec Odoo S.A. ni approuvé par elle.</p>
+</section>
+</article>
+<aside aria-label="Fiche du projet" class="spec"><dl><div><dt>Statut</dt><dd><span class="chip ok">Terminé</span></dd></div>
+<div><dt>Date</dt><dd>Décembre 2026</dd></div>
+<div><dt>Rôle</dt><dd>Consultant fonctionnel / analyste métier</dd></div>
+<div><dt>Client</dt><dd>Torréfacteur bruxellois fictif, 25 personnes</dd></div>
+<div><dt>Plateforme</dt><dd>Odoo 19.0 Community ; essai Enterprise pour CODA et la déclaration de TVA</dd></div>
+<div><dt>Technologies</dt><dd>Odoo, Python (pandas, XML-RPC), Docker, PostgreSQL, pytest</dd></div>
+<div><dt>Livrable</dt><dd>Cahier des exigences, fit-gap, conception fonctionnelle, rapport de tests et de recette, plan de mise en production, guide utilisateur, migration, module sur mesure</dd></div>
+<div><dt>Accès</dt><dd><span class="chip open">Open source</span></dd></div>
+<div><dt>Liens</dt><dd><a href="../../portals/go-live-brussels/index.html" rel="noopener" target="_blank">Portail</a> · <a href="https://github.com/ckatsambas/Rollout-Brussels-SME" rel="noopener" target="_blank">GitHub</a></dd></div></dl></aside>
+</div>
+<nav aria-label="Autres projets" class="next-prev"><a href="pe-lbo.html">← Projet Vesta</a><a href="thesis-shipping.html">Decarbonisation Navigator →</a></nav>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<p>© 2026 Christos Katsampas. Tous droits réservés. Les textes, graphiques, captures d’écran et modèles de ce site ne peuvent être copiés, republiés ou utilisés commercialement sans autorisation écrite.</p>
+<p><a href="../../LICENSE.txt">Licence</a> · <a href="../index.html">Tous les projets</a></p>
+</div>
+</footer>
+<script defer="" src="../../assets/lang.js"></script>
+</body>
+</html>
